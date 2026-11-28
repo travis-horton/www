@@ -5,6 +5,7 @@ import { Asteroids } from './Asteroids';
 import { PolygonRace } from './PolygonRace';
 import { SeximalTimeKeeping } from './seximal_clock';
 import { BinaryNumerals } from './binary';
+import { StringArt } from './StringArt';
 
 export {
   PerlinNoise,
@@ -14,4 +15,5 @@ export {
   PolygonRace,
   SeximalTimeKeeping,
   BinaryNumerals,
+  StringArt,
 };

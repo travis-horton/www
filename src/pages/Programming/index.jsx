@@ -9,6 +9,7 @@ import {
   PolygonRace,
   SeximalTimeKeeping,
   BinaryNumerals,
+  StringArt,
 } from './projects';
 import ProgrammingContent from './ProgrammingContent';
 // Imported from its own directory rather than through `../index` — the pages
@@ -48,6 +49,10 @@ function Programming() {
         <Route
           path="binary"
           element={titled('Binary numerals', <BinaryNumerals />)}
+        />
+        <Route
+          path="string-art"
+          element={titled('String art', <StringArt />)}
         />
         <Route path="clock" element={titled('Seximal clock', <Clock />)} />
         <Route index element={titled('Programming', <ProgrammingContent />)} />
