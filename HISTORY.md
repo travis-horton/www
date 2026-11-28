@@ -12,6 +12,21 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## November 2026
 
+**www #201: String art matches the site, with calmer defaults · String art, in a new Claude projects section + 3 more** · [PR #201](https://github.com/travis-horton/www/pull/201) · merged 26.1128.1635 · v3.34.0
+- **[String art matches the site, with calmer defaults](https://github.com/travis-horton/www/pull/200)** · merged 26.1128.1635
+  New: the string-art page now looks like the rest of travish.com: a white page, black text, the site's own fonts and uppercase section headings, and the site's magenta for sliders and buttons. The boards keep their dark felt, because they are the artwork.
+  New: the page opens with one generation board below the main board instead of three, and Play starts at 0.1 k per second instead of 0.36. Both can still be changed on the page.
+  Try it: open https://kiddspazz.com/programming/string-art
+- **[String art, in a new Claude projects section](https://github.com/travis-horton/www/pull/199)** · merged 26.1128.1635
+  New: the Programming page has a "Claude projects" section, for things made by describing them to Claude. Its first entry, String art, opens a page where straight threads between pins draw curves. You can pick the pin shape, type the multiplier, layer several thread rules, grow generations whose pins sit on the curve the last board drew, choose string colors and gradients, and build six example pieces from step-by-step notes.
+  Try it: open https://kiddspazz.com/programming/string-art
+- **[build(deps): bump the npm-minor-and-patch group across 1 directory with 4 updates](https://github.com/travis-horton/www/pull/198)** · merged 26.1128.1635
+  Behind the scenes: an automatic dependency update — "build(deps): bump the npm-minor-and-patch group across 1 directory with 4 updates".
+- **[build(deps): bump docker/login-action from 4.7.0 to 4.8.0 in the actions group](https://github.com/travis-horton/www/pull/195)** · merged 26.1128.1635
+  Behind the scenes: an automatic dependency update — "build(deps): bump docker/login-action from 4.7.0 to 4.8.0 in the actions group".
+- **[front-door versions relabelled as a fallback](https://github.com/travis-horton/www/pull/197)** · merged 26.1128.1635
+  Behind the scenes: the note beside the two recorded versions of the site's front-door programs now says they are a known-good fallback, not what the servers run; the servers use the newest version, checked after each restart and once a week. Nothing on the site changes.
+
 **www #194: Seximal Level 1 rewritten, with practice in rounds · HTTPS check after every deploy and every week** · [PR #194](https://github.com/travis-horton/www/pull/194) · merged 26.1112.1149 · v3.33.0
 - **[Level 1 in your words](https://github.com/travis-horton/www/commit/8483ea4)** · merged 26.1112.1149
   New: the first seximal lesson is rewritten in the first person for a complete beginner. It says the names are a personal set, not a standard one, credits seximal.net for thirsy, foursy, fifsy and nif, and explains the two differences (dozen for 20 in base six, where the site says twelve, and the hyphens). It covers the count up to fifsy-five, counting on two hands, and where nif begins.
