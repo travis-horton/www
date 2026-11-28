@@ -3,67 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Built with Claude (Anthropic) as a claude.ai artifact, 26.1128, and copied
-     here unchanged except for this head. The page is self-contained: one file,
-     no build step of its own. StringArt.jsx shows it in a same-origin iframe. -->
+<!-- Built with Claude (Anthropic) as a claude.ai artifact, 26.1128. The
+     markup and drawing code are the artifact's, unchanged; the styles below were
+     rewritten the same day to match the rest of travish.com. One file, no build
+     step of its own; StringArt.jsx shows it in a same-origin iframe. -->
 <style>[hidden]{display:none!important} body{margin:0;font-size:14px} img{max-width:100%}</style>
 <title>Pins and Thread</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: string-color panel, then the main board with its controls, its generations full-size below, then six recipe cards (board, steps, why, load button). */
+/* travish.com look (26.1128): white page, black text, the site's gothic body
+   face and arkhip headings, uppercase section heads, its magenta accent. The
+   boards keep their own colors, because they are the artwork. Layout: the
+   main board with its controls, its generations full-size below, then six
+   recipe cards. */
+@font-face{font-family:'arkhip';src:url('../../../../assets/fonts/arkhip.otf') format('opentype')}
+@font-face{font-family:'gothic';src:url('../../../../assets/fonts/gothic.ttf') format('truetype')}
 :root{
-  --felt:#161a2c; --felt-2:#1d2238; --frame:#2a3050; --ink:#e9e6f2; --muted:#9a9cb8; --brass:#d8b46a; --warn:#ff8a7a;
-  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-  color-scheme:dark;
+  --ink:#000; --muted:hsl(0,0%,36%); --line:hsl(0,0%,82%); --panel:hsl(0,0%,96%);
+  --accent:hsl(302,79%,37%); --warn:hsl(0,70%,40%); --board:#1d2238;
+  --body:'gothic', Georgia, serif; --head:'arkhip', 'Avenir Next', sans-serif;
+  --mono:ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:light;
 }
-body{background:var(--felt);color:var(--ink);font-family:var(--display);}
-.wrap{max-width:1100px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
-header h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0;line-height:1;letter-spacing:-0.02em;text-wrap:balance}
+*{box-sizing:border-box}
+body{background:#fff;color:var(--ink);font-family:var(--body);}
+.wrap{max-width:1100px;margin:0 auto;padding-block:8px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
+header h1{font-family:var(--head);font-size:40px;letter-spacing:.5px;text-transform:uppercase;margin:0;line-height:1.1;text-wrap:balance}
 header p,.lede{color:var(--muted);max-width:64ch;margin:10px 0 0;font-size:1rem;line-height:1.55}
-h2{margin:0;font-size:1.6rem;text-wrap:balance}
+h2{margin:0;font-size:22px;letter-spacing:.5px;text-transform:uppercase;text-wrap:balance}
 section{display:flex;flex-direction:column;gap:16px}
 .hero,.gen{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;margin:0}
 .hero{align-items:start}
 @media (max-width:760px){.hero,.gen{grid-template-columns:1fr}}
-.board{border:10px solid var(--frame);border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.35);aspect-ratio:1;max-width:100%;background:var(--felt-2)}
+@media (max-width:500px){header h1,h2{text-align:center}}
+.board{border:1px solid var(--line);aspect-ratio:1;max-width:100%;background:var(--board)}
 .board canvas{width:100%;height:100%;display:block}
 .controls{display:flex;flex-direction:column;gap:14px;min-width:0}
 .controls p{margin:0;color:var(--muted);line-height:1.55}
-.lbl{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.lbl{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.krow{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:1.5rem;color:var(--brass)}
-input[type=text],input[type=number],select{font-family:var(--mono);background:var(--felt-2);color:var(--ink);border:1px solid var(--frame);border-radius:3px;padding:6px 8px;font-variant-numeric:tabular-nums;min-width:0}
-input[type=color]{width:42px;height:30px;padding:0 2px;border:1px solid var(--frame);border-radius:3px;background:var(--felt-2);cursor:pointer}
-#kinput{font-size:1.4rem;width:7.5ch;color:var(--brass)}
+.krow{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:1.5rem;color:var(--accent)}
+input[type=text],input[type=number],select{font-family:var(--mono);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:6px 8px;font-variant-numeric:tabular-nums;min-width:0}
+input[type=color]{width:42px;height:30px;padding:0 2px;border:1px solid var(--line);border-radius:2px;background:#fff;cursor:pointer}
+#kinput{font-size:1.4rem;width:7.5ch;color:var(--accent)}
 .bad{border-color:var(--warn)!important}
-.msg{font-family:var(--mono);font-size:.75rem;color:var(--warn);min-height:1em}
+.msg{font-size:.8rem;color:var(--warn);min-height:1em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-input[type=range]{width:100%;accent-color:var(--brass)}
+input[type=range]{width:100%;accent-color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button{font-family:var(--mono);font-size:.82rem;background:transparent;color:var(--ink);border:1px solid var(--frame);padding:7px 11px;border-radius:3px;cursor:pointer}
-button:hover:not(:disabled){border-color:var(--brass);color:var(--brass)}
+button{font-family:var(--body);font-size:.9rem;background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 11px;border-radius:2px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-.check{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
-.check input{accent-color:var(--brass)}
-.panel{border:1px solid var(--frame);border-radius:4px;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 20px;background:color-mix(in srgb, var(--felt-2) 60%, transparent)}
-.layer{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-family:var(--mono);font-size:.8rem;padding:9px 0;border-top:1px solid var(--frame)}
-.layer b{font-family:var(--display);font-size:.95rem;min-width:4.5em}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+.check input{accent-color:var(--accent)}
+.panel{background:var(--panel);padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 20px}
+.layer{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.85rem;padding:9px 0;border-top:1px solid var(--line)}
+.layer b{min-width:4.5em}
 .layer label{display:flex;gap:6px;align-items:center;color:var(--muted)}
 .layer input[type=text],.layer input[type=number]{width:6.5ch}
 .layer .hint{color:var(--muted)}
-.layer button{padding:4px 8px;font-size:.72rem}
+.layer button{padding:4px 8px;font-size:.8rem}
 .gens{display:flex;flex-direction:column;gap:40px}
 #gcount{width:6ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px}
 figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
 figcaption{display:flex;flex-direction:column;gap:4px}
-figcaption b{font-size:1.1rem}
-figcaption span{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.02em;line-height:1.5}
-.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px;font-size:.92rem;line-height:1.45}
-.why{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+figcaption b{font-size:1.05rem;letter-spacing:.5px;text-transform:uppercase}
+figcaption span{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.5}
+.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px;font-size:.95rem;line-height:1.45}
+.why{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
 </style>
 </head>
 <body>
@@ -165,8 +174,8 @@ figcaption span{font-family:var(--mono);font-size:.75rem;color:var(--muted);lett
         <input id="kslider" type="range" min="2" max="60" step="0.01" value="2" aria-label="Multiplier slider">
       </div>
       <div class="field">
-        <label class="lbl" for="speed">Play speed · <span id="speedread">0.36</span> k per second</label>
-        <input id="speed" type="range" min="0" max="100" step="1" value="52">
+        <label class="lbl" for="speed">Play speed · <span id="speedread">0.10</span> k per second</label>
+        <input id="speed" type="range" min="0" max="100" step="any" value="33.3334">
       </div>
       <div class="row">
         <button id="play" type="button">Pause</button>
