@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Built with Claude (Anthropic) as a claude.ai artifact, 26.1128. The
+     markup and drawing code are the artifact's, unchanged; the styles below were
+     rewritten the same day to match the rest of travish.com. One file, no build
+     step of its own; StringArt.jsx shows it in a same-origin iframe. -->
+<style>[hidden]{display:none!important} body{margin:0;font-size:14px} img{max-width:100%}</style>
+<title>Pins and Thread</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* travish.com look (26.1128): white page, black text, the site's gothic body
+   face and arkhip headings, uppercase section heads, its magenta accent. The
+   boards keep their own colors, because they are the artwork. Layout: the
+   main board with its controls, its generations full-size below, then six
+   recipe cards. */
+@font-face{font-family:'arkhip';src:url('../../../../assets/fonts/arkhip.otf') format('opentype')}
+@font-face{font-family:'gothic';src:url('../../../../assets/fonts/gothic.ttf') format('truetype')}
+:root{
+  --ink:#000; --muted:hsl(0,0%,36%); --line:hsl(0,0%,82%); --panel:hsl(0,0%,96%);
+  --accent:hsl(302,79%,37%); --warn:hsl(0,70%,40%); --board:#1d2238;
+  --body:'gothic', Georgia, serif; --head:'arkhip', 'Avenir Next', sans-serif;
+  --mono:ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:#fff;color:var(--ink);font-family:var(--body);}
+.wrap{max-width:1100px;margin:0 auto;padding-block:8px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
+header h1{font-family:var(--head);font-size:40px;letter-spacing:.5px;text-transform:uppercase;margin:0;line-height:1.1;text-wrap:balance}
+header p,.lede{color:var(--muted);max-width:64ch;margin:10px 0 0;font-size:1rem;line-height:1.55}
+h2{margin:0;font-size:22px;letter-spacing:.5px;text-transform:uppercase;text-wrap:balance}
+section{display:flex;flex-direction:column;gap:16px}
+.hero,.gen{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;margin:0}
+.hero{align-items:start}
+@media (max-width:760px){.hero,.gen{grid-template-columns:1fr}}
+@media (max-width:500px){header h1,h2{text-align:center}}
+.board{border:1px solid var(--line);aspect-ratio:1;max-width:100%;background:var(--board)}
+.board canvas{width:100%;height:100%;display:block}
+.controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+.controls p{margin:0;color:var(--muted);line-height:1.55}
+.lbl{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.krow{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:1.5rem;color:var(--accent)}
+input[type=text],input[type=number],select{font-family:var(--mono);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:6px 8px;font-variant-numeric:tabular-nums;min-width:0}
+input[type=color]{width:42px;height:30px;padding:0 2px;border:1px solid var(--line);border-radius:2px;background:#fff;cursor:pointer}
+#kinput{font-size:1.4rem;width:7.5ch;color:var(--accent)}
+.bad{border-color:var(--warn)!important}
+.msg{font-size:.8rem;color:var(--warn);min-height:1em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:var(--body);font-size:.9rem;background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 11px;border-radius:2px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+.check input{accent-color:var(--accent)}
+.panel{background:var(--panel);padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 20px}
+.layer{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.85rem;padding:9px 0;border-top:1px solid var(--line)}
+.layer b{min-width:4.5em}
+.layer label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.layer input[type=text],.layer input[type=number]{width:6.5ch}
+.layer .hint{color:var(--muted)}
+.layer button{padding:4px 8px;font-size:.8rem}
+.gens{display:flex;flex-direction:column;gap:40px}
+#gcount{width:6ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+figcaption{display:flex;flex-direction:column;gap:4px}
+figcaption b{font-size:1.05rem;letter-spacing:.5px;text-transform:uppercase}
+figcaption span{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.5}
+.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px;font-size:.95rem;line-height:1.45}
+.why{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Pins and Thread</h1>
+    <p>Every piece here is only straight lines between nails. The curves you see are envelopes: shapes no single thread draws, that appear once enough of them cross.</p>
+  </header>
+
+  <section>
+    <div>
+      <h2>String color</h2>
+      <p class="lede">Applies to the main board and its generations. Loading one of the six pieces at the bottom replaces these settings with that piece's own.</p>
+    </div>
+    <div class="panel">
+      <div class="field">
+        <label class="lbl" for="cmode">Color mode</label>
+        <select id="cmode">
+          <option value="sweep">Rainbow along the pins</option>
+          <option value="twotone">Two-color fade along the pins</option>
+          <option value="thread">Fade along each thread (A → B)</option>
+          <option value="length">By thread length (short A, long B)</option>
+          <option value="direction">By thread direction</option>
+          <option value="alternate">Alternate A and B</option>
+          <option value="layer">One color per layer</option>
+          <option value="solid">Solid (color A)</option>
+        </select>
+      </div>
+      <div class="field" data-for="sweep direction">
+        <label class="lbl" for="hue0">Start hue · <span id="hue0r"></span></label>
+        <input id="hue0" type="range" min="0" max="360" step="1">
+      </div>
+      <div class="field" data-for="sweep direction">
+        <label class="lbl" for="hspan">Hue span (360 = full rainbow)</label>
+        <input id="hspan" type="range" min="0" max="720" step="5">
+      </div>
+      <div class="field" data-for="twotone thread length alternate solid">
+        <span class="lbl">Color A · Color B</span>
+        <div class="row"><input id="ca" type="color" aria-label="Color A"><input id="cb" type="color" aria-label="Color B"></div>
+      </div>
+      <div class="field" data-for="layer">
+        <span class="lbl">Layer colors</span>
+        <span class="lbl" style="text-transform:none;letter-spacing:0">Set with each layer's swatch on the main board.</span>
+      </div>
+      <div class="field">
+        <label class="lbl" for="opac">Opacity</label>
+        <input id="opac" type="range" min="5" max="100" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl" for="thick">Thread thickness</label>
+        <input id="thick" type="range" min="0.3" max="4" step="0.1">
+      </div>
+      <div class="field">
+        <label class="lbl" for="blur">Glow halo (slow at high values)</label>
+        <input id="blur" type="range" min="0" max="24" step="1">
+      </div>
+      <div class="field">
+        <label class="lbl" for="blend">Where threads cross</label>
+        <select id="blend">
+          <option value="glow">Glow (colors add up)</option>
+          <option value="paint">Paint (top thread covers)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="board">Board</label>
+        <select id="board">
+          <option value="navy">Navy felt</option>
+          <option value="velvet">Black velvet</option>
+          <option value="walnut">Walnut</option>
+          <option value="slate">Slate</option>
+          <option value="white">White board (uses Paint)</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="lbl">Pins</span>
+        <div class="row">
+          <label class="check"><input id="pins" type="checkbox"> Show pins</label>
+          <input id="pincolor" type="color" aria-label="Pin color">
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">Fun</span>
+        <label class="check"><input id="shimmer" type="checkbox"> Shimmer (colors flow)</label>
+        <button id="surprise" type="button">Surprise me</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="board"><canvas id="hero"></canvas></div>
+    <div class="controls">
+      <h2>The main board</h2>
+      <p>Pins are numbered 0 to N−1 around the shape. A times-table layer runs thread from each pin <i>i</i> to pin <i>k × i + offset</i>, wrapping past N. On a circle with offset 0, k = 2 gives a cardioid and k = 3 a nephroid.</p>
+      <div class="field">
+        <label class="lbl" for="kinput">Layer 1 multiplier k (type any number, Enter to set)</label>
+        <div class="krow">k = <input id="kinput" type="text" inputmode="decimal" value="2.00" autocomplete="off"></div>
+        <div class="msg" id="kmsg" aria-live="polite"></div>
+        <input id="kslider" type="range" min="2" max="60" step="0.01" value="2" aria-label="Multiplier slider">
+      </div>
+      <div class="field">
+        <label class="lbl" for="speed">Play speed · <span id="speedread">0.10</span> k per second</label>
+        <input id="speed" type="range" min="0" max="100" step="any" value="33.3334">
+      </div>
+      <div class="row">
+        <button id="play" type="button">Pause</button>
+        <button type="button" data-k="2">×2</button>
+        <button type="button" data-k="3">×3</button>
+        <button type="button" data-k="34">×34</button>
+        <button type="button" data-k="51">×51</button>
+        <button type="button" data-k="99">×99</button>
+        <button id="herobare" type="button" aria-pressed="false">Hide all strings</button>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label class="lbl" for="shape">Pin shape</label>
+          <select id="shape">
+            <option value="circle">Circle</option>
+            <option value="square">Square</option>
+            <option value="triangle">Triangle</option>
+            <option value="hexagon">Hexagon</option>
+            <option value="star">Five-point star</option>
+            <option value="heart">Heart</option>
+            <option value="ellipse">Ellipse</option>
+            <option value="cross">Cross (two axes)</option>
+            <option value="rose">Rose</option>
+            <option value="lissajous">Lissajous figure</option>
+            <option value="custom" hidden>From a generation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="ninput">Pins N</label>
+          <input id="ninput" type="number" min="3" max="600" step="1" value="200">
+        </div>
+      </div>
+      <div class="field" id="f-rose" hidden>
+        <label class="lbl" for="rosen">Rose petal number n (r = sin nθ)</label>
+        <input id="rosen" type="text" inputmode="decimal" value="6">
+      </div>
+      <div class="two" id="f-lis" hidden>
+        <div class="field"><label class="lbl" for="lisa">Lissajous a (x = sin at)</label><input id="lisa" type="text" inputmode="decimal" value="3"></div>
+        <div class="field"><label class="lbl" for="lisb">Lissajous b (y = sin bt)</label><input id="lisb" type="text" inputmode="decimal" value="2"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="outline"> Run a thread around the outline</label>
+      <div class="field">
+        <span class="lbl">Thread layers</span>
+        <div id="layers"></div>
+        <div class="row"><button id="addlayer" type="button">+ Add a layer</button></div>
+      </div>
+      <label class="check"><input type="checkbox" id="trace"> Show the curve the threads make (where the next generation's pins go)</label>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>Generations</h2>
+      <p class="lede">Each board takes the curve traced by layer 1 of the board before it, hammers its N pins evenly along that curve, and strings every layer again. Press “Use as pins” to send a generation up to the main board.</p>
+    </div>
+    <div class="row">
+      <label class="lbl" for="gcount">How many generations (0–12)</label>
+      <input id="gcount" type="number" min="0" max="12" step="1" value="1">
+    </div>
+    <div class="gens" id="gens"></div>
+  </section>
+
+  <section>
+    <div>
+      <h2>Six more pieces</h2>
+      <p class="lede">Each one is drawn by the main board's own controls, so the steps below are exactly what made the picture. “Build it on the main board” sets everything for you; after that, change anything and watch it go.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<script>
+const TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+const sx = n => n.toString(6) + "₆";
+const frac = x => ((x % 1) + 1) % 1;
+const tri = x => 1 - Math.abs(2 * frac(x) - 1);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const BOARDS = { navy:"#1d2238", velvet:"#0c0c12", walnut:"#3a2a1d", slate:"#2a3036", white:"#f3f1ec" };
+const LAYER_COLORS = ["#ff6f91", "#5ec8ff", "#ffc75f", "#9be17a", "#ff9671", "#c08cff"];
+const DEFAULT_COLOR = { mode:"sweep", hue0:200, hspan:200, a:"#ff6f91", b:"#5ec8ff", opac:55, thick:1.2, blur:0, blend:"glow", board:"navy", pins:true, pinColor:"#d8b46a", shimmer:false };
+const newLayer = (i, over = {}) => ({ rule:"times", k:1, c:0, rounds:60, step:8, color:LAYER_COLORS[i % 6], ...over });
+
+const state = {
+  shape:"circle", rose:6, la:3, lb:2, N:200, outline:false, trace:false, gens:1,
+  layers:[ newLayer(0, { k:2 }) ],
+  color:{ ...DEFAULT_COLOR },
+};
+let customPts = null, shift = 0;
+
+/* ---------- canvas helpers ---------- */
+function prep(canvas){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const s = canvas.clientWidth || 300;
+  canvas.width = Math.round(s * dpr); canvas.height = Math.round(s * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(canvas.width / 1000, 0, 0, canvas.height / 1000, 0, 0);
+  return ctx;
+}
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+function mix(a, b, u, al){ const A = hexRgb(a), B = hexRgb(b); return `rgba(${Math.round(A[0]+(B[0]-A[0])*u)},${Math.round(A[1]+(B[1]-A[1])*u)},${Math.round(A[2]+(B[2]-A[2])*u)},${al})`; }
+const rgba = (h, al) => mix(h, h, 0, al);
+function hslHex(h, s, l){
+  s /= 100; l /= 100; const f = n => { const k = (n + h / 30) % 12, c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, "0"); };
+  return "#" + f(0) + f(8) + f(4);
+}
+
+/* ---------- shapes ---------- */
+function fit(pts, R = 440){
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for (const [x,y] of pts){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); }
+  const s = (2*R) / Math.max(x1-x0, y1-y0, 1e-9), cx=(x0+x1)/2, cy=(y0+y1)/2;
+  return pts.map(([x,y]) => [500 + (x-cx)*s, 500 + (y-cy)*s]);
+}
+function shapeFrom(pts){            // closed polyline, pins spaced by distance along it
+  const n = pts.length, cum = [0];
+  for (let i = 0; i < n; i++){ const a = pts[i], b = pts[(i+1)%n]; cum.push(cum[i] + Math.hypot(b[0]-a[0], b[1]-a[1])); }
+  const L = cum[n] || 1;
+  return { pts, at(t){
+    const d = frac(t) * L; let lo = 0, hi = n;
+    while (hi - lo > 1){ const m = (lo + hi) >> 1; if (cum[m] <= d) lo = m; else hi = m; }
+    const seg = (cum[lo+1] - cum[lo]) || 1, u = (d - cum[lo]) / seg, a = pts[lo], b = pts[(lo+1)%n];
+    return [a[0] + (b[0]-a[0])*u, a[1] + (b[1]-a[1])*u];
+  }};
+}
+function paramShape(f, R = 440){     // parametric curve, pins spaced evenly in its parameter
+  const S = []; for (let j = 0; j < 2000; j++) S.push(f(j / 2000));
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for (const [x,y] of S){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); }
+  const s = (2*R) / Math.max(x1-x0, y1-y0, 1e-9), cx=(x0+x1)/2, cy=(y0+y1)/2;
+  const T = ([x,y]) => [500 + (x-cx)*s, 500 + (y-cy)*s];
+  return { pts: S.map(T), at: t => T(f(frac(t))) };
+}
+const poly = (n, rot=-Math.PI/2) => Array.from({length:n}, (_,i) => [Math.cos(rot + i/n*TAU), Math.sin(rot + i/n*TAU)]);
+const BASE = {
+  circle:   () => fit(Array.from({length:720}, (_,i) => [Math.cos(-Math.PI/2 + i/720*TAU), Math.sin(-Math.PI/2 + i/720*TAU)])),
+  square:   () => fit(poly(4, -3*Math.PI/4)),
+  triangle: () => fit(poly(3)),
+  hexagon:  () => fit(poly(6)),
+  star:     () => fit(Array.from({length:10}, (_,i) => { const r = i%2 ? 0.4 : 1, a = -Math.PI/2 + i/10*TAU; return [r*Math.cos(a), r*Math.sin(a)]; })),
+  heart:    () => fit(Array.from({length:720}, (_,i) => { const t = i/720*TAU; return [16*Math.sin(t)**3, -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))]; }), 420),
+  ellipse:  () => fit(Array.from({length:720}, (_,i) => { const a = -Math.PI/2 + i/720*TAU; return [Math.cos(a), 0.55*Math.sin(a)]; })),
+  cross:    () => fit([[0,0],[1,0],[0,0],[0,-1],[0,0],[-1,0],[0,0],[0,1]]),
+};
+function buildShape(cfg){
+  if (cfg.shape === "custom" && customPts) return shapeFrom(customPts);
+  if (cfg.shape === "rose"){ const n = cfg.rose; return paramShape(t => { const th = t*TAU, r = Math.sin(n*th); return [r*Math.cos(th), r*Math.sin(th)]; }); }
+  if (cfg.shape === "lissajous"){ const a = cfg.la, b = cfg.lb; return paramShape(t => [Math.sin(a*t*TAU), Math.sin(b*t*TAU)]); }
+  return shapeFrom((BASE[cfg.shape] || BASE.circle)());
+}
+
+/* the curve the threads make: intersect each thread with its neighbour in a finely sampled family */
+function envelope(shape, k, off){
+  const M = Math.min(12000, Math.max(1500, Math.ceil(Math.abs(k) * 240)));
+  const out = []; let pa = null;
+  for (let j = 0; j <= M; j++){
+    const t = j / M, A = shape.at(t), B = shape.at(k * t + off);
+    if (pa){
+      const d1x = pa[1][0]-pa[0][0], d1y = pa[1][1]-pa[0][1], d2x = B[0]-A[0], d2y = B[1]-A[1];
+      const den = d1x*d2y - d1y*d2x, l1 = Math.hypot(d1x,d1y), l2 = Math.hypot(d2x,d2y);
+      if (l1 > 1 && l2 > 1 && Math.abs(den) > 1e-6 * l1 * l2){
+        const s = ((A[0]-pa[0][0])*d2y - (A[1]-pa[0][1])*d2x) / den;
+        const p = [pa[0][0] + s*d1x, pa[0][1] + s*d1y];
+        if (Math.hypot(p[0]-500, p[1]-500) < 900){
+          const last = out[out.length-1];
+          if (!last || Math.hypot(p[0]-last[0], p[1]-last[1]) > 0.05) out.push(p);
+        }
+      }
+    }
+    pa = [A, B];
+  }
+  return out.length >= 24 ? out : null;
+}
+
+/* ---------- drawing ---------- */
+function styleFor(ctx, C, L, li, i, N, a, b, al, sh){
+  switch (C.mode){
+    case "sweep": return `hsla(${C.hue0 + C.hspan*(i/N) + li*47 + sh*360},85%,62%,${al})`;
+    case "direction": { const u = frac(Math.atan2(b[1]-a[1], b[0]-a[0]) / Math.PI); return `hsla(${C.hue0 + C.hspan*u + sh*360},85%,62%,${al})`; }
+    case "twotone": return mix(C.a, C.b, sh ? tri(i/N + sh) : i/N, al);
+    case "length": return mix(C.a, C.b, Math.min(1, Math.hypot(b[0]-a[0], b[1]-a[1]) / 880), al);
+    case "thread": { const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); g.addColorStop(0, mix(C.a, C.b, sh ? tri(sh) : 0, al)); g.addColorStop(1, mix(C.a, C.b, sh ? 1 - tri(sh) : 1, al)); return g; }
+    case "alternate": return rgba(i % 2 ? C.b : C.a, al);
+    case "layer": return rgba(L.color, al);
+    default: return rgba(C.a, al);
+  }
+}
+function drawBoard(ctx, shape, cfg, sh = 0, trace = false, bare = false){
+  const C = cfg.color, N = cfg.N;
+  ctx.globalCompositeOperation = "source-over"; ctx.shadowBlur = 0;
+  ctx.fillStyle = BOARDS[C.board] || BOARDS.navy; ctx.fillRect(0, 0, 1000, 1000);
+  const P = Array.from({length:N}, (_,i) => shape.at(i/N));
+  if (cfg.outline && !bare){
+    ctx.strokeStyle = rgba(C.pinColor, .85); ctx.lineWidth = Math.max(1.2, C.thick * 1.3); ctx.beginPath();
+    for (let j = 0; j <= 1500; j++){ const p = shape.at(j/1500); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+    ctx.stroke();
+  }
+  let total = 0; for (const L of cfg.layers) total += L.rule === "whirl" ? N * L.rounds : N;
+  const al = Math.min(1, C.opac/100 * Math.min(1, 240 / Math.max(1, total)));
+  ctx.globalCompositeOperation = C.blend === "glow" ? "lighter" : "source-over";
+  ctx.lineWidth = C.thick;
+  const blur = C.blur * ctx.canvas.width / 700;
+  const seg = (a, b, st) => {
+    ctx.strokeStyle = st;
+    if (blur > 0){ ctx.shadowBlur = blur; ctx.shadowColor = typeof st === "string" ? st : rgba(C.a, al); }
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  };
+  if (!bare) cfg.layers.forEach((L, li) => {
+    if (L.rule === "whirl"){
+      let v = P.slice(); const f = L.step / 100;
+      for (let r = 0; r < L.rounds; r++){
+        for (let i = 0; i < N; i++){ const a = v[i], b = v[(i+1)%N]; seg(a, b, styleFor(ctx, C, L, li, i, N, a, b, al, sh)); }
+        v = v.map((p, i) => { const q = v[(i+1)%N]; return [p[0] + (q[0]-p[0])*f, p[1] + (q[1]-p[1])*f]; });
+      }
+    } else {
+      for (let i = 0; i < N; i++){ const a = P[i], b = shape.at((L.k*i + L.c) / N); seg(a, b, styleFor(ctx, C, L, li, i, N, a, b, al, sh)); }
+    }
+  });
+  ctx.shadowBlur = 0;
+  if (trace){
+    const L = cfg.layers[0];
+    const env = L && L.rule === "times" ? envelope(shape, L.k, L.c / N) : null;
+    if (env){
+      ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = rgba(C.pinColor, .9); ctx.lineWidth = 1.6; ctx.beginPath();
+      env.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    }
+  }
+  if (C.pins){
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = C.pinColor;
+    const r = N > 300 ? 1.5 : N > 150 ? 2.2 : N > 40 ? 3.2 : 5;
+    for (const p of P){ ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU); ctx.fill(); }
+  }
+}
+function emptyBoard(ctx, msg){
+  ctx.globalCompositeOperation = "source-over"; ctx.shadowBlur = 0;
+  const bg = BOARDS[state.color.board] || BOARDS.navy;
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1000, 1000);
+  ctx.fillStyle = state.color.board === "white" ? "#6b6a70" : "#9a9cb8";
+  ctx.font = "34px 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
+  msg.split("\n").forEach((l, i) => ctx.fillText(l, 500, 480 + i*48));
+}
+
+/* ---------- main board ---------- */
+const heroC = $("hero"), kin = $("kinput"), slider = $("kslider"), playBtn = $("play"), sel = $("shape");
+let heroBare = false;
+let hctx = prep(heroC), heroShape = buildShape(state), playing = !reduce, frame = 0;
+function rebuildShape(){ heroShape = buildShape(state); }
+
+function renderHero(){
+  drawBoard(hctx, heroShape, state, shift, state.trace, heroBare);
+  if (document.activeElement !== kin && state.layers[0]) kin.value = state.layers[0].k.toFixed(2);
+}
+
+/* ---------- generations ---------- */
+let genEls = [], genShapes = [];
+const gensBox = $("gens");
+function buildGens(n){
+  gensBox.innerHTML = ""; genEls = []; genShapes = [];
+  for (let g = 1; g <= n; g++){
+    const fig = document.createElement("figure");
+    fig.className = "gen";
+    fig.innerHTML = `<div class="board"><canvas></canvas></div><div class="controls"><h2>Generation ${g}</h2><p></p><div class="row"><button type="button">Use as pins</button><button type="button" class="bare" aria-pressed="false">Hide all strings</button></div></div>`;
+    gensBox.appendChild(fig);
+    const c = fig.querySelector("canvas"), btn = fig.querySelector("button"), bareBtn = fig.querySelector(".bare");
+    btn.addEventListener("click", () => {
+      if (!genShapes[g-1]) return;
+      customPts = genShapes[g-1].pts; state.shape = "custom";
+      sel.querySelector('[value="custom"]').hidden = false; sel.value = "custom";
+      syncShapeParams(); rebuildShape(); stop(); render(true);
+      heroC.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
+    const entry = { c, ctx: prep(c), cap: fig.querySelector("p"), btn, bare: false };
+    bareBtn.addEventListener("click", () => { entry.bare = !entry.bare; toggleLabel(bareBtn, entry.bare); renderGens(); });
+    genEls.push(entry);
+  }
+}
+function renderGens(){
+  let prev = heroShape, alive = true;
+  const L = state.layers[0];
+  for (let g = 0; g < genEls.length; g++){
+    const el = genEls[g];
+    if (!L || L.rule !== "times"){
+      genShapes[g] = null; el.btn.disabled = true;
+      emptyBoard(el.ctx, "layer 1 is a whirl,\nwhich traces no curve");
+      el.cap.textContent = "Generations follow the curve made by layer 1. Switch layer 1 to Times table to grow them.";
+      continue;
+    }
+    const env = alive ? envelope(prev, L.k, L.c / state.N) : null;
+    if (!env){
+      alive = false; genShapes[g] = null; el.btn.disabled = true;
+      emptyBoard(el.ctx, "no curve\nto pin");
+      el.cap.textContent = "The threads above stopped drawing a curve, so there is nowhere to put the pins.";
+      continue;
+    }
+    const sh = shapeFrom(fit(env)); genShapes[g] = sh; el.btn.disabled = false;
+    drawBoard(el.ctx, sh, state, shift, state.trace, el.bare);
+    el.cap.textContent = `${state.N} pins placed along the curve traced by ${g === 0 ? "the main board" : "generation " + g}, strung with the same layers (layer 1 at ×${L.k.toFixed(2)}).`;
+    prev = sh;
+  }
+}
+function render(full){ renderHero(); if (full || frame % 4 === 0) renderGens(); }
+
+/* ---------- layers UI ---------- */
+function buildLayers(){
+  const box = $("layers"); box.innerHTML = "";
+  state.layers.forEach((L, li) => {
+    const row = document.createElement("div"); row.className = "layer"; row.dataset.i = li;
+    const t = L.rule === "times";
+    row.innerHTML = `<b>Layer ${li+1}</b>
+      <select data-f="rule" aria-label="Layer ${li+1} rule"><option value="times"${t ? " selected" : ""}>Times table</option><option value="whirl"${t ? "" : " selected"}>Whirl</option></select>
+      ${t ? (li === 0 ? `<span class="hint">k set above</span>` : `<label>k <input data-f="k" type="text" inputmode="decimal" value="${L.k}"></label>`) + `<label>offset <input data-f="c" type="text" inputmode="decimal" value="${L.c}"></label>`
+          : `<label>rounds <input data-f="rounds" type="number" min="1" max="200" value="${L.rounds}"></label><label>step % <input data-f="step" type="text" inputmode="decimal" value="${L.step}"></label>`}
+      <input data-f="color" type="color" value="${L.color}" aria-label="Layer ${li+1} color">
+      ${li > 0 ? `<button type="button" data-f="del">Remove</button>` : ""}`;
+    box.appendChild(row);
+  });
+  $("addlayer").disabled = state.layers.length >= 6;
+}
+$("layers").addEventListener("change", e => {
+  const f = e.target.dataset.f; if (!f || f === "del") return;
+  const L = state.layers[+e.target.closest(".layer").dataset.i];
+  if (f === "rule"){ L.rule = e.target.value; buildLayers(); }
+  else if (f === "color"){ L.color = e.target.value; }
+  else {
+    const v = parseFloat(e.target.value.replace(",", "."));
+    if (!isFinite(v)){ e.target.classList.add("bad"); return; }
+    e.target.classList.remove("bad");
+    if (f === "rounds") L.rounds = Math.max(1, Math.min(200, Math.round(v)));
+    else if (f === "step") L.step = Math.max(0.5, Math.min(50, v));
+    else L[f] = v;
+    e.target.value = L[f];
+  }
+  render(true);
+});
+$("layers").addEventListener("input", e => {
+  if (e.target.dataset.f === "color"){ state.layers[+e.target.closest(".layer").dataset.i].color = e.target.value; render(true); }
+});
+$("layers").addEventListener("click", e => {
+  if (e.target.dataset.f === "del"){ state.layers.splice(+e.target.closest(".layer").dataset.i, 1); buildLayers(); render(true); }
+});
+$("addlayer").addEventListener("click", () => {
+  if (state.layers.length >= 6) return;
+  state.layers.push(newLayer(state.layers.length, { c: Math.round(state.N / 4) }));
+  buildLayers(); render(true);
+});
+
+/* ---------- string color UI ---------- */
+const CMAP = [["cmode","mode","s"],["hue0","hue0","n"],["hspan","hspan","n"],["ca","a","s"],["cb","b","s"],["opac","opac","n"],["thick","thick","n"],["blur","blur","n"],["blend","blend","s"],["board","board","s"],["pins","pins","b"],["pincolor","pinColor","s"],["shimmer","shimmer","b"]];
+for (const [id, key, t] of CMAP){
+  $(id).addEventListener("input", () => {
+    const el = $(id);
+    state.color[key] = t === "b" ? el.checked : t === "n" ? +el.value : el.value;
+    if (key === "board" && el.value === "white" && state.color.blend === "glow"){ state.color.blend = "paint"; $("blend").value = "paint"; }
+    syncColorVisibility(); render(true);
+    if (key === "shimmer" && state.color.shimmer) kick();
+  });
+}
+function syncColorVisibility(){
+  document.querySelectorAll("[data-for]").forEach(el => el.hidden = !el.dataset.for.split(" ").includes(state.color.mode));
+  $("hue0r").textContent = state.color.hue0 + "°";
+}
+$("surprise").addEventListener("click", () => {
+  const modes = ["sweep", "twotone", "thread", "direction", "alternate", "length"];
+  const h = Math.floor(Math.random() * 360);
+  Object.assign(state.color, {
+    mode: modes[Math.floor(Math.random() * modes.length)],
+    hue0: h, hspan: [90, 180, 270, 360, 540][Math.floor(Math.random() * 5)],
+    a: hslHex(h, 85, 62), b: hslHex((h + 120 + Math.random() * 120) % 360, 85, 62),
+    board: ["navy", "velvet", "walnut", "slate"][Math.floor(Math.random() * 4)], blend: "glow",
+  });
+  syncUI(); render(true);
+});
+
+/* ---------- shape + misc controls ---------- */
+function syncShapeParams(){ $("f-rose").hidden = state.shape !== "rose"; $("f-lis").hidden = state.shape !== "lissajous"; }
+sel.addEventListener("change", () => { state.shape = sel.value; syncShapeParams(); rebuildShape(); render(true); });
+for (const [id, key] of [["rosen","rose"],["lisa","la"],["lisb","lb"]]){
+  $(id).addEventListener("change", () => {
+    const el = $(id), v = parseFloat(el.value.replace(",", "."));
+    if (!isFinite(v) || Math.abs(v) > 200){ el.classList.add("bad"); return; }
+    el.classList.remove("bad"); state[key] = v; rebuildShape(); render(true);
+  });
+}
+$("ninput").addEventListener("change", () => {
+  const el = $("ninput"), v = Math.round(+el.value);
+  state.N = Math.max(3, Math.min(600, isFinite(v) ? v : 200)); el.value = state.N; render(true);
+});
+$("outline").addEventListener("change", e => { state.outline = e.target.checked; render(true); });
+$("trace").addEventListener("change", e => { state.trace = e.target.checked; render(true); });
+$("gcount").addEventListener("change", () => {
+  const el = $("gcount"), v = Math.round(+el.value);
+  state.gens = Math.max(0, Math.min(12, isFinite(v) ? v : 1)); el.value = state.gens;
+  buildGens(state.gens); render(true);
+});
+
+/* ---------- k, play, speed ---------- */
+function setK(v){
+  if (state.layers[0]) state.layers[0].k = v;
+  if (v > +slider.max) slider.max = Math.ceil(v);
+  if (v < +slider.min) slider.min = Math.floor(v);
+  slider.value = v;
+  if (document.activeElement !== kin) kin.value = v.toFixed(2);
+}
+function stop(){ playing = false; playBtn.textContent = "Play"; }
+function commitK(){
+  const v = parseFloat(kin.value.replace(",", "."));
+  if (!isFinite(v) || Math.abs(v) > 10000){ kin.classList.add("bad"); $("kmsg").textContent = "Type a number, like 2 or 3.5"; return; }
+  kin.classList.remove("bad"); $("kmsg").textContent = "";
+  stop(); setK(v); render(true); kin.value = v.toFixed(2);
+}
+kin.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); commitK(); kin.blur(); } });
+kin.addEventListener("change", commitK);
+kin.addEventListener("focus", () => { stop(); kin.select(); });
+slider.addEventListener("input", () => { setK(+slider.value); render(true); });
+document.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => { stop(); setK(+b.dataset.k); render(true); }));
+
+const speedEl = $("speed");
+const speedOf = () => 0.01 * Math.pow(1000, +speedEl.value / 100);
+function showSpeed(){ const s = speedOf(); $("speedread").textContent = s < 0.1 ? s.toFixed(3) : s < 10 ? s.toFixed(2) : s.toFixed(1); }
+speedEl.addEventListener("input", showSpeed); showSpeed();
+
+playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; kick(); });
+if (reduce) playBtn.textContent = "Play";
+
+let lastT = null, running = false;
+function loop(now){
+  if (!(playing || state.color.shimmer)){ running = false; lastT = null; return; }
+  const dt = lastT === null ? 1/60 : Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  if (playing && state.layers[0]){ let nk = state.layers[0].k + speedOf() * dt; if (nk > +slider.max) nk = 2; setK(nk); }
+  if (state.color.shimmer) shift = (shift + dt * 0.08) % 1;
+  frame++; render(false); requestAnimationFrame(loop);
+}
+function kick(){ if (!running){ running = true; lastT = null; requestAnimationFrame(loop); } }
+
+function syncUI(){
+  for (const [id, key, t] of CMAP){ const el = $(id); if (t === "b") el.checked = state.color[key]; else el.value = state.color[key]; }
+  sel.value = state.shape; $("ninput").value = state.N;
+  $("rosen").value = state.rose; $("lisa").value = state.la; $("lisb").value = state.lb;
+  $("outline").checked = state.outline; $("trace").checked = state.trace; $("gcount").value = state.gens;
+  syncColorVisibility(); syncShapeParams(); buildLayers();
+  if (state.layers[0]) setK(state.layers[0].k);
+}
+
+/* ---------- the six pieces, as recipes for the main board ---------- */
+const PIECES = [
+  { title: "Four parabolas", meta: "Cross of two axes · 240 pins · k 1, offset 90",
+    cfg: { shape:"cross", N:240, layers:[{ k:1, c:90 }], color:{ mode:"sweep", hue0:340, hspan:270, opac:80 } },
+    steps: [
+      "Pin shape: Cross (two axes). Pins N: 240.",
+      "Layer 1: Times table, k = 1, offset 90.",
+      "String color: Rainbow along the pins, start hue 340, span 270, Glow, opacity 80.",
+    ],
+    why: "The cross is walked as one path: out along an arm and back, then the next arm, so it is eight half-arms of 30 pins. With k = 1 every thread skips 90 pins, which is three half-arms. That ties the pin d from the centre on one arm to the pin d from the tip on the next arm, the classic parabola stitch. Threads that land on the same axis lie along it. On a real board, nail 30 pins up each arm, then in each quadrant string the first pin out on one arm to the last pin on the next, the second to the second-to-last, and so on." },
+  { title: "Five stars on 36 pins", meta: `Circle · 36 pins (${sx(36)}) · offsets 5, 7, 11, 13, 17`,
+    cfg: { shape:"circle", N:36, layers:[{ c:5, color:"#ff6f91" }, { c:7, color:"#ff9671" }, { c:11, color:"#ffc75f" }, { c:13, color:"#9be17a" }, { c:17, color:"#5ec8ff" }], color:{ mode:"layer", opac:70, thick:1.4 } },
+    steps: [
+      "Pin shape: Circle. Pins N: 36.",
+      "Layer 1: Times table, k = 1, offset 5.",
+      "Press + Add a layer four times. Give layers 2 to 5 k = 1 and offsets 7, 11, 13 and 17.",
+      "String color: One color per layer, Glow, opacity 70, thickness 1.4. Pick each layer's color with its swatch.",
+    ],
+    why: "With k = 1 and offset s, every pin connects to the pin s places ahead, which draws the star polygon {36/s}. None of these offsets shares a factor with 36, so on a real board each star is one unbroken thread that visits all 36 nails before it comes home. Try an offset like 8, which shares a factor of 4 with 36: it splits into four separate small stars." },
+  { title: "Maurer rose", meta: "Rose n = 6 · 360 pins, one per degree · offset 71",
+    cfg: { shape:"rose", rose:6, N:360, outline:true, layers:[{ k:1, c:71 }], color:{ mode:"sweep", hue0:240, hspan:120, opac:75, thick:1, pins:false } },
+    steps: [
+      "Pin shape: Rose, petal number 6. Pins N: 360.",
+      "Layer 1: Times table, k = 1, offset 71.",
+      "Turn on Run a thread around the outline.",
+      "String color: Rainbow along the pins, start hue 240, span 120, Glow, opacity 75, thickness 1. Turn off Show pins.",
+    ],
+    why: "A Maurer rose hops around the rose curve r = sin 6θ, 71° at a time. Because 71 and 360 share no factor, the hops land on every degree once before returning to the start. The Rose shape spaces its pins by angle instead of by distance along the curve, which is what the rule needs. Try offsets 19, 29 or 97. On a real board this is the hardest of the six: 360 nails on a curve you'd have to plot first." },
+  { title: "Hexagon whirl", meta: "Hexagon · 6 pins · whirl, 60 rounds, 8% step",
+    cfg: { shape:"hexagon", N:6, layers:[{ rule:"whirl", rounds:60, step:8 }], color:{ mode:"alternate", a:"#e8508f", b:"#3fc3e0", blend:"paint", opac:100, thick:1.2 } },
+    steps: [
+      "Pin shape: Hexagon. Pins N: 6, one at each corner.",
+      "Layer 1: change the rule to Whirl, rounds 60, step 8%.",
+      "String color: Alternate A and B (a pink and a cyan), Paint, opacity 100.",
+    ],
+    why: "Each round strings a new hexagon whose corners sit 8% of the way along the sides of the last one, so the corners spiral inward along pursuit curves. Only the outer six are nails. On a real board you'd mark each round's corners in pencil, which makes it really a drawing done in thread. Try Square with N 4, or Circle with N 9 and a 4% step." },
+  { title: "Lissajous ribbon", meta: "Lissajous a 3, b 2 · 300 pins · offset 43",
+    cfg: { shape:"lissajous", la:3, lb:2, N:300, layers:[{ k:1, c:43 }], color:{ mode:"sweep", hue0:160, hspan:140, opac:60, thick:1.1, pins:false } },
+    steps: [
+      "Pin shape: Lissajous figure, a = 3, b = 2. Pins N: 300.",
+      "Layer 1: Times table, k = 1, offset 43.",
+      "String color: Rainbow along the pins, start hue 160, span 140, Glow, opacity 60, thickness 1.1. Turn off Show pins.",
+    ],
+    why: "The pins follow the curve x = sin 3t, y = sin 2t, spaced evenly in t. An offset of 43 out of 300 pins ties each pin to the point about 0.9 radians further along, so the threads form a twisted ribbon that follows the curve. A smaller offset pinches the ribbon thin; a larger one fans it open. Try a = 5, b = 4." },
+  { title: "Two moons", meta: `Circle · 144 pins (${sx(144)}) · offsets 50 and 20`,
+    cfg: { shape:"circle", N:144, layers:[{ c:50, color:"#ff8a65" }, { c:20, color:"#78beff" }], color:{ mode:"layer", opac:65, thick:1.1 } },
+    steps: [
+      "Pin shape: Circle. Pins N: 144.",
+      "Layer 1: Times table, k = 1, offset 50.",
+      "Press + Add a layer. Layer 2: k = 1, offset 20.",
+      "String color: One color per layer, coral for layer 1 and blue for layer 2, Glow, opacity 65.",
+    ],
+    why: "A thread that always skips the same number of pins is always the same length, so every one of them just touches one smaller circle. That circle's radius is cos(π × offset ÷ N) of the outer one: 0.46 for offset 50 and 0.91 for offset 20. Add more layers with other offsets to get more moons." },
+];
+function pieceState(p){
+  const c = p.cfg;
+  return {
+    shape: c.shape, rose: c.rose ?? 6, la: c.la ?? 3, lb: c.lb ?? 2, N: c.N, outline: !!c.outline,
+    layers: c.layers.map((L, i) => newLayer(i, L)),
+    color: { ...DEFAULT_COLOR, ...c.color },
+  };
+}
+const grid = $("grid"), thumbs = [];
+PIECES.forEach(p => {
+  const fig = document.createElement("figure");
+  fig.innerHTML = `<div class="board"><canvas></canvas></div><figcaption><b></b><span></span></figcaption><ol class="steps"></ol><p class="why"></p><div class="row"><button type="button" class="build">Build it on the main board</button><button type="button" class="bare" aria-pressed="false">Hide all strings</button></div>`;
+  fig.querySelector("b").textContent = p.title;
+  fig.querySelector("span").textContent = p.meta;
+  const ol = fig.querySelector("ol");
+  p.steps.forEach(s => { const li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+  fig.querySelector(".why").textContent = p.why;
+  const thumb = [fig.querySelector("canvas"), p, false];
+  const bareBtn = fig.querySelector(".bare");
+  bareBtn.addEventListener("click", () => { thumb[2] = !thumb[2]; toggleLabel(bareBtn, thumb[2]); drawPiece(thumb); });
+  fig.querySelector(".build").addEventListener("click", () => {
+    Object.assign(state, pieceState(p));
+    stop(); rebuildShape(); syncUI(); render(true);
+    if (state.color.shimmer) kick();
+    heroC.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  });
+  grid.appendChild(fig);
+  thumbs.push(thumb);
+});
+function drawPiece([c, p, bare]){ const cfg = pieceState(p); drawBoard(prep(c), buildShape(cfg), cfg, 0, false, bare); }
+function drawPieces(){ thumbs.forEach(drawPiece); }
+
+function toggleLabel(b, on){ b.textContent = on ? "Show all strings" : "Hide all strings"; b.setAttribute("aria-pressed", on ? "true" : "false"); }
+$("herobare").addEventListener("click", e => { heroBare = !heroBare; toggleLabel(e.currentTarget, heroBare); render(true); });
+
+/* ---------- start ---------- */
+buildGens(state.gens);
+syncUI();
+function all(){ hctx = prep(heroC); genEls.forEach(e => e.ctx = prep(e.c)); render(true); drawPieces(); }
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
+all();
+if (playing) kick();
+</script>
+</body>
+</html>

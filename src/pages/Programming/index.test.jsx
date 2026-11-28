@@ -78,3 +78,40 @@ test('the projects list links to the chat as a plain link, outside the app (26.1
     '/chat/',
   );
 });
+
+test('the Claude projects list links to string art, and its page shows the frame (26.1128)', () => {
+  render(
+    <MemoryRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      initialEntries={['/']}
+    >
+      <Programming />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Claude projects' }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'String art' })).toHaveAttribute(
+    'href',
+    '/programming/string-art',
+  );
+});
+
+test('the string-art page renders the page in an iframe', () => {
+  const { container } = render(
+    <MemoryRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      initialEntries={['/programming/string-art']}
+    >
+      <Routes>
+        <Route path="/programming/*" element={<Programming />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+  const frame = container.querySelector('iframe.string-art-frame');
+  expect(frame).not.toBeNull();
+  expect(frame).toHaveAttribute(
+    'title',
+    'Pins and Thread: geometric string art',
+  );
+});

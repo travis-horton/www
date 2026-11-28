@@ -52,6 +52,16 @@ function ProgrammingContent() {
           </li>
         </ul>
         <section>
+          <h2>Claude projects</h2>
+          <p>Things I made by describing them to Claude.</p>
+          <ul>
+            <li>
+              <Link to={'/programming/string-art'}>String art</Link>
+              {' — pins, thread and the curves they make'}
+            </li>
+          </ul>
+        </section>
+        <section>
           <h2>Goals</h2>
           <p>
             Build travish.com&apos;s backend in{' '}
