@@ -224,7 +224,7 @@ figcaption span{font-family:var(--mono);font-size:.75rem;color:var(--muted);lett
     </div>
     <div class="row">
       <label class="lbl" for="gcount">How many generations (0–12)</label>
-      <input id="gcount" type="number" min="0" max="12" step="1" value="3">
+      <input id="gcount" type="number" min="0" max="12" step="1" value="1">
     </div>
     <div class="gens" id="gens"></div>
   </section>
@@ -252,7 +252,7 @@ const DEFAULT_COLOR = { mode:"sweep", hue0:200, hspan:200, a:"#ff6f91", b:"#5ec8
 const newLayer = (i, over = {}) => ({ rule:"times", k:1, c:0, rounds:60, step:8, color:LAYER_COLORS[i % 6], ...over });
 
 const state = {
-  shape:"circle", rose:6, la:3, lb:2, N:200, outline:false, trace:false, gens:3,
+  shape:"circle", rose:6, la:3, lb:2, N:200, outline:false, trace:false, gens:1,
   layers:[ newLayer(0, { k:2 }) ],
   color:{ ...DEFAULT_COLOR },
 };
@@ -559,7 +559,7 @@ $("outline").addEventListener("change", e => { state.outline = e.target.checked;
 $("trace").addEventListener("change", e => { state.trace = e.target.checked; render(true); });
 $("gcount").addEventListener("change", () => {
   const el = $("gcount"), v = Math.round(+el.value);
-  state.gens = Math.max(0, Math.min(12, isFinite(v) ? v : 3)); el.value = state.gens;
+  state.gens = Math.max(0, Math.min(12, isFinite(v) ? v : 1)); el.value = state.gens;
   buildGens(state.gens); render(true);
 });
 
