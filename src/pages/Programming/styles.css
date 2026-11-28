@@ -29,6 +29,22 @@
   width: calc(1px * var(--main-content-width));
 }
 
+/*
+ * The string-art page (26.1128) is its own document, laid out for up to
+ * 1100 px. The site's column is 60% of the window, which would squeeze it, so
+ * the frame breaks out to the window's width (less a 16 px gutter each side),
+ * centred on the column. Its height is set from the page inside it.
+ */
+.string-art-frame {
+  display: block;
+  border: 0;
+  width: min(1140px, calc(100vw - 32px));
+  min-height: 100vh;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .project-content__dark-background canvas {
   background: #333;
 }
