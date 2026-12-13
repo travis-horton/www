@@ -10,6 +10,18 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 *First draft, 26.0918. Generated from the git history and checked against the live site.*
 
+## December 2026
+
+**www #208: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 · build(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 + 2 more** · [PR #208](https://github.com/travis-horton/www/pull/208) · merged 26.1213.1031 · v3.34.1
+- **[build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2](https://github.com/travis-horton/www/pull/204)** · merged 26.1213.1031
+  Behind the scenes: an automatic dependency update — "build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2".
+- **[build(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0](https://github.com/travis-horton/www/pull/203)** · merged 26.1213.1031
+  Behind the scenes: an automatic dependency update — "build(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0".
+- **[build(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates](https://github.com/travis-horton/www/pull/207)** · merged 26.1213.1031
+  Behind the scenes: an automatic dependency update — "build(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates".
+- **[build(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the actions group](https://github.com/travis-horton/www/pull/205)** · merged 26.1213.1031
+  Behind the scenes: an automatic dependency update — "build(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the actions group".
+
 ## November 2026
 
 **www #201: String art matches the site, with calmer defaults · String art, in a new Claude projects section + 3 more** · [PR #201](https://github.com/travis-horton/www/pull/201) · merged 26.1128.1635 · v3.34.0
