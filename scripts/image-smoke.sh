@@ -459,8 +459,39 @@ while [ "$tries" -lt 5 ]; do
   sleep 1
 done
 check "beacon: written to the visit log exactly once" "$beacon_lines" 1
+# The uptime check's beacon must NOT be there. /v is written nowhere else, so
+# it has no line of its own to wait for: instead a visitor's beacon is sent
+# AFTER it, and its line is waited for. Once that later line is in, the earlier
+# request has been logged (or not) too, and its absence means something.
+req "$PORT_PLAIN" www.travish.com POST "/v?p=/smoke-after-uptime&r=/" --data '' \
+  -H 'User-Agent: Mozilla/5.0 (smoke) Chrome/129.0.0.0'
+after_lines=0
+tries=0
+while [ "$tries" -lt 5 ]; do
+  after_lines="$(docker exec "$PLAIN" grep -c 'smoke-after-uptime' /var/log/www/visits.log || true)"
+  if [ "$after_lines" != 0 ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  sleep 1
+done
+check "beacon: control, a visitor's beacon sent after the uptime check's is in the visit log" "$after_lines" 1
 check "beacon: the uptime check's beacon is not in the visit log" \
   "$(docker exec "$PLAIN" grep -c 'smoke-uptime' /var/log/www/visits.log || true)" 0
+# Positive control for the docker-logs absence below: a known GET is shown to
+# appear there first, so a 0 means "not written", not "docker logs is empty".
+req "$PORT_PLAIN" www.travish.com GET /smoke-docker-logs-control
+control_lines=0
+tries=0
+while [ "$tries" -lt 5 ]; do
+  control_lines="$(docker logs "$PLAIN" 2>&1 | grep -c 'GET /smoke-docker-logs-control' || true)"
+  if [ "$control_lines" != 0 ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  sleep 1
+done
+check "beacon: control, a known GET shows in docker logs" "$control_lines" 1
 check "beacon: not written to the stdout log (docker logs)" \
   "$(docker logs "$PLAIN" 2>&1 | grep -c 'smoke-beacon' || true)" 0
 
