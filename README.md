@@ -217,6 +217,15 @@ after 60 days with no activity (turn it back on from the Actions tab).
 the check's requests say `travish-uptime-check` as their User-Agent, and `nginx/nginx.conf` leaves
 them out of the visit log (they still show in `docker logs`).
 
+# the visit log
+
+`/var/log/www/visits.log` on each server: one line per page visit (`nginx/nginx.conf`, top of
+file). since 26.1213 it also holds the pages visited *inside* the app: on every page change after
+the first, the app sends an empty `POST /v?p=<new page>&r=<page it came from>`
+(`src/sharedComponents/VisitBeacon`), and nginx answers 204 and writes the line to the visit log
+only (not to `docker logs`). never from localhost; the sandbox does send. no cookie, no id.
+a visit's in-app pages: `grep '"POST /v?' /var/log/www/visits.log`.
+
 run it by hand on GitHub (once the workflow is on `main`):
 `gh workflow run uptime --repo travis-horton/www`
 

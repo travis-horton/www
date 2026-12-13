@@ -15,6 +15,7 @@ import {
   ErrorBoundary,
   Canonical,
   Titled,
+  VisitBeacon,
 } from './sharedComponents';
 
 // CODE SPLITTING (26.1009). These three are loaded only when someone opens
@@ -35,6 +36,9 @@ function App() {
     >
       <Header />
       <Canonical />
+      {/* Tells the visit log about each page change inside the app (nginx
+          only ever sees the first page). Renders nothing. */}
+      <VisitBeacon />
       {/* A page that throws takes only itself down, not the header and footer.
           That includes a page whose file failed to load (Suspense is inside
           the boundary, so a failed load shows the boundary's message). */}

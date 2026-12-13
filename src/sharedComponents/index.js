@@ -3,6 +3,7 @@ import Footer from './Footer';
 import DevBadge from './DevBadge';
 import ErrorBoundary from './ErrorBoundary';
 import { Canonical, Titled, useDocumentTitle } from './DocumentHead';
+import VisitBeacon from './VisitBeacon';
 
 export {
   Header,
@@ -12,4 +13,5 @@ export {
   Canonical,
   Titled,
   useDocumentTitle,
+  VisitBeacon,
 };
