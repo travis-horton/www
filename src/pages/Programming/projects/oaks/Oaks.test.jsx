@@ -80,7 +80,7 @@ describe('the page', () => {
       screen.getByRole('heading', { level: 1, name: 'the oaks' }),
     ).toBeInTheDocument();
     expect(container.querySelector('.oaks__big')).toHaveTextContent('38.5%');
-    expect(screen.getByText('out of range')).toBeInTheDocument();
+    expect(screen.getByText('no sensor plugged in')).toBeInTheDocument();
     expect(container.querySelector('.oaks__chart polyline')).not.toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'pot-2' }));

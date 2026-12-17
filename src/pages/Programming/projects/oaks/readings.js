@@ -64,8 +64,8 @@ export const stamp = (d) =>
 
 export const sensorWord = (status) => {
   if (status === 'ok') return 'ok';
-  if (status === 'fault') return 'not wired / no answer';
-  return 'out of range';
+  if (status === 'fault') return 'no board connected';
+  return 'no sensor plugged in';
 };
 
 export const ago = (d, now = Date.now()) => {
