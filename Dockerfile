@@ -83,6 +83,11 @@ RUN mkdir -p /var/log/www
 # 404 on both capability routes (nginx.conf explains the fail-closed glob).
 RUN mkdir -p /etc/nginx/gcal
 
+# 🌱 The oaks' readings (26.1216): the deploy workflows mount the droplet's
+# /var/lib/oaks here read-only. Made in the image so nginx (and the page's
+# 404 until the first upload) works without the mount.
+RUN mkdir -p /srv/oaks
+
 COPY --from=build /app/dist /var/www/html
 # For search engines (26.1009). Plain files with fixed names, so they sit beside
 # the build rather than in it: scripts/check-bundle.mjs requires every BUILT

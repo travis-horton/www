@@ -49,6 +49,11 @@
 #      nginx still starts and the site still answers (1 and 2 above), /chat
 #      still redirects to /chat/, and /chat/ alone fails, with a 502. The chat
 #      itself is rehearsed in scripts/proxy-smoke.sh.
+#   9. (26.1213) The visit beacon: POST /v?p=…&r=… (what the app sends on a
+#      page change inside it) answers 204 with no-store and the security
+#      headers, is written to the visit log exactly once, is NOT written to
+#      the stdout log (`docker logs`), and the uptime check's beacon is not
+#      written to the visit log either.
 #
 # The map used here is made up on the spot (thirty-two 1s, thirty-two 2s). The
 # real one lives only on the server and is never in this repository.
@@ -431,6 +436,64 @@ req "$PORT_PLAIN" travish.com GET /chat/
 check "no chat: bare host, GET /chat/ status (redirected first, like every page)" "$STATUS" 301
 req "$PORT_PLAIN" www.travish.com GET /
 check "no chat: www host, GET / status (the site does not care)" "$STATUS" 200
+
+# 9. The visit beacon (26.1213). The paths are made up so they match nothing
+# any earlier request wrote.
+req "$PORT_PLAIN" www.travish.com POST "/v?p=/smoke-beacon&r=/smoke-from" --data '' \
+  -H 'User-Agent: Mozilla/5.0 (smoke) Chrome/129.0.0.0'
+check "beacon: www host, POST /v status" "$STATUS" 204
+header_once "beacon: the 204" Cache-Control "no-store"
+security_headers "beacon: the 204"
+req "$PORT_PLAIN" www.travish.com POST "/v?p=/smoke-uptime&r=/" --data '' \
+  -H 'User-Agent: travish-uptime-check (smoke)'
+check "beacon: the uptime check's POST /v status" "$STATUS" 204
+# The lines land as the answers are sent; allow them a moment.
+beacon_lines=0
+tries=0
+while [ "$tries" -lt 5 ]; do
+  beacon_lines="$(docker exec "$PLAIN" grep -c '"POST /v?p=/smoke-beacon&r=/smoke-from' /var/log/www/visits.log || true)"
+  if [ "$beacon_lines" != 0 ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  sleep 1
+done
+check "beacon: written to the visit log exactly once" "$beacon_lines" 1
+# The uptime check's beacon must NOT be there. /v is written nowhere else, so
+# it has no line of its own to wait for: instead a visitor's beacon is sent
+# AFTER it, and its line is waited for. Once that later line is in, the earlier
+# request has been logged (or not) too, and its absence means something.
+req "$PORT_PLAIN" www.travish.com POST "/v?p=/smoke-after-uptime&r=/" --data '' \
+  -H 'User-Agent: Mozilla/5.0 (smoke) Chrome/129.0.0.0'
+after_lines=0
+tries=0
+while [ "$tries" -lt 5 ]; do
+  after_lines="$(docker exec "$PLAIN" grep -c 'smoke-after-uptime' /var/log/www/visits.log || true)"
+  if [ "$after_lines" != 0 ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  sleep 1
+done
+check "beacon: control, a visitor's beacon sent after the uptime check's is in the visit log" "$after_lines" 1
+check "beacon: the uptime check's beacon is not in the visit log" \
+  "$(docker exec "$PLAIN" grep -c 'smoke-uptime' /var/log/www/visits.log || true)" 0
+# Positive control for the docker-logs absence below: a known GET is shown to
+# appear there first, so a 0 means "not written", not "docker logs is empty".
+req "$PORT_PLAIN" www.travish.com GET /smoke-docker-logs-control
+control_lines=0
+tries=0
+while [ "$tries" -lt 5 ]; do
+  control_lines="$(docker logs "$PLAIN" 2>&1 | grep -c 'GET /smoke-docker-logs-control' || true)"
+  if [ "$control_lines" != 0 ]; then
+    break
+  fi
+  tries=$((tries + 1))
+  sleep 1
+done
+check "beacon: control, a known GET shows in docker logs" "$control_lines" 1
+check "beacon: not written to the stdout log (docker logs)" \
+  "$(docker logs "$PLAIN" 2>&1 | grep -c 'smoke-beacon' || true)" 0
 
 still_up "the no-mount container is running and never restarted" "$PLAIN"
 

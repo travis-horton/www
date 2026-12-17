@@ -41,7 +41,9 @@ const LOCATIONS = [
   '^~ /journal',
   '= /chat',
   '^~ /chat/',
+  '= /oaks/readings.csv',
   `~ ${BUILT}`,
+  '= /v',
   '/',
 ];
 // What each one says about caching. Only the two calendar routes say it with
@@ -56,7 +58,11 @@ const CACHE_CONTROL = {
   // its own Cache-Control; a second one from here would double it.
   '= /chat': null,
   '^~ /chat/': null,
+  // The oaks' readings (26.1216): replaced every 10 minutes by the Pi.
+  '= /oaks/readings.csv': ['no-store', 'always'],
   [`~ ${BUILT}`]: [IMMUTABLE],
+  // The visit beacon (26.1213): an empty 204, never worth keeping.
+  '= /v': ['no-store', 'always'],
   '/': ['no-cache'],
 };
 
@@ -504,6 +510,11 @@ describe('nginx.conf', () => {
         `Mozilla/5.0 (compatible; ${uptimeAgent})`,
       ),
       'no User-Agent at all': logged('/', ''),
+      // The visit beacon (26.1213): a page change inside the app is a visit,
+      // and the uptime check still is not. ($uri never holds the ?query.)
+      'Chrome, the visit beacon': logged('/v', CHROME),
+      'Safari, the visit beacon': logged('/v', SAFARI),
+      'the check, on the visit beacon': logged('/v', uptimeAgent),
     }).toEqual({
       'the check, on the home page': '0',
       'Chrome, on the home page': '1',
@@ -513,6 +524,9 @@ describe('nginx.conf', () => {
       'Chrome, robots.txt': '0',
       'a decoy that mentions the name': '1',
       'no User-Agent at all': '1',
+      'Chrome, the visit beacon': '1',
+      'Safari, the visit beacon': '1',
+      'the check, on the visit beacon': '0',
     });
 
     // And the log lines that read the chain are what they were: the stdout
@@ -529,6 +543,38 @@ describe('nginx.conf', () => {
     ).toEqual([
       'access_log /var/log/nginx/access.log main',
       'access_log /var/log/www/visits.log visits if=$visit_log',
+    ]);
+  });
+
+  test('the visit beacon, /v (26.1213): a 204, written to the visit log and to nothing else', () => {
+    // The app sends this on every page change inside it (nginx only ever saw
+    // the first page of a visit). Exact match (`=`), so no other location can
+    // take it, and an address like /video is still a page of the app.
+    const beacon = locations.find(
+      ({ directive }) => args(directive).join(' ') === '= /v',
+    );
+    expect(beacon).toBeDefined();
+    expect(
+      beacon.directive.block
+        .filter((inner) => !['include', 'add_header'].includes(name(inner)))
+        .map((inner) => [name(inner), ...args(inner)]),
+    ).toEqual([
+      // The ONE log line: the visit log, in its own format, minus the uptime
+      // check. Declaring it here drops the inherited stdout log, on purpose:
+      // /v is written nowhere but the visit log.
+      ['access_log', '/var/log/www/visits.log', 'visits', 'if=$visit_log'],
+      // No body is read, nothing is served, no file is touched. No bare-domain
+      // redirect: a beacon is never followed, and the apex's pages 301 first.
+      ['return', '204'],
+    ]);
+    // Nowhere else in the file writes the visit log but the page location and
+    // this one.
+    const visitLogs = findAll(conf, 'access_log').filter(({ directive }) =>
+      args(directive).includes('/var/log/www/visits.log'),
+    );
+    expect(visitLogs.map(({ inside }) => inside)).toEqual([
+      ['server', 'location = /v'],
+      ['server', 'location /'],
     ]);
   });
 

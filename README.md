@@ -129,9 +129,17 @@ the proxy and acme containers are started with `--restart always`, not `--rm`: a
 with `--rm` is deleted when the server reboots, and then nothing answers on ports 80 and 443 until
 someone starts it again by hand.
 
-both images are named by version. `reverse-proxy/docker-compose.yml` describes the same two
-containers for `docker compose` (it calls them `nginx-proxy` and `nginx-proxy-acme`); keep the
-versions here and there the same. on any one server use one way or the other and stay with it:
+the versions in the proxy and acme lines below (`1.11.6`, `2.8.2`) are a KNOWN-GOOD REFERENCE, not
+what the servers run. since the 26.1109 rebuilds both servers start the proxy with the bare image
+names, i.e. `latest`, and that is the chosen policy (26.1111, M-609: keep `latest`, with a health
+check after each restart and once a week, instead of pinning). these two are releases this setup is
+known to work with (the newest on 26.1002, when they were written here): to start the proxy the way
+the servers do, leave the `:1.11.6` / `:2.8.2` off; if a new `latest` ever breaks the proxy, start
+it with these versions instead. move them forward only to a release that has been seen working
+(26.1112, M-636). `reverse-proxy/docker-compose.yml` describes the same two containers for
+`docker compose` (it calls them `nginx-proxy` and `nginx-proxy-acme`) and carries the same
+reference versions; keep the versions here and there the same. on any one server use one way or the
+other and stay with it:
 compose puts its project name in front of the volume names, so switching starts the proxy on empty
 certificate volumes.
 
@@ -198,6 +206,8 @@ so there is none now.) whatever you run must match the deploy in four ways:
 
 
 ## start the acme docker container with test certs and DEBUG mode -- for testing only
+(`2.8.2` is the same known-good reference as above, not what the servers run; see "docker notes".)
+
 docker run --detach --rm --name acme --env "DEBUG=1" --volumes-from proxy --volume /var/run/docker.sock:/var/run/docker.sock:ro --volume acme:/etc/acme.sh --env "ACME_CA_URI=https://acme-staging-v02.api.letsencrypt.org/directory" -d nginxproxy/acme-companion:2.8.2
 
 
@@ -216,6 +226,15 @@ after 60 days with no activity (turn it back on from the Actions tab).
 
 the check's requests say `travish-uptime-check` as their User-Agent, and `nginx/nginx.conf` leaves
 them out of the visit log (they still show in `docker logs`).
+
+# the visit log
+
+`/var/log/www/visits.log` on each server: one line per page visit (`nginx/nginx.conf`, top of
+file). since 26.1213 it also holds the pages visited *inside* the app: on every page change after
+the first, the app sends an empty `POST /v?p=<new page>&r=<page it came from>`
+(`src/sharedComponents/VisitBeacon`), and nginx answers 204 and writes the line to the visit log
+only (not to `docker logs`). never from localhost; the sandbox does send. no cookie, no id.
+a visit's in-app pages: `grep '"POST /v?' /var/log/www/visits.log`.
 
 run it by hand on GitHub (once the workflow is on `main`):
 `gh workflow run uptime --repo travis-horton/www`
