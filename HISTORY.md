@@ -12,6 +12,15 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## December 2026
 
+**www #212: the oaks page · front-door versions relabelled in the instructions too · the visit log sees every page of a visit** · [PR #212](https://github.com/travis-horton/www/pull/212) · merged 26.1216.1859 · v3.35.0
+- **[the oaks page](https://github.com/travis-horton/www/pull/211)** · merged 26.1216.1859
+  New: a page at https://www.travish.com/programming/oaks, linked under Claude projects on the software engineer page. It shows the latest soil moisture for the selected pot, a chart of the last 24 hours, 3 days or 9 days, and a table of every pot with its soil mix and whether its sensor answered. Hover over the chart or drag a finger along it to see any reading's value and time. The title is "the oaks", with "lipu kasi" beneath it in Arkhip and in sitelen pona.
+  Behind the scenes: the readings arrive as a file the Pi sends every 10 minutes. The site serves that one file and nothing else from the Pi, and never keeps a stale copy. Until the first file arrives, the page says the readings aren't available yet.
+- **[front-door versions relabelled in the instructions too](https://github.com/travis-horton/www/pull/210)** · merged 26.1216.1859
+  Behind the scenes: the instructions page now says the two recorded versions of the site's front-door programs are a known-good fallback, not what the servers run; the servers use the newest version. Nothing on the site changes.
+- **[the visit log sees every page of a visit](https://github.com/travis-horton/www/pull/209)** · merged 26.1216.1859
+  New: the visit log now records each page a visitor moves to inside the site, with the page they came from, not just the first page they opened. Nothing is sent from your own laptop, the sandbox site does send (so it can be checked there first), and the site's own uptime check is still left out of the log.
+
 **www #208: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 · build(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 + 2 more** · [PR #208](https://github.com/travis-horton/www/pull/208) · merged 26.1213.1031 · v3.34.1
 - **[build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2](https://github.com/travis-horton/www/pull/204)** · merged 26.1213.1031
   Behind the scenes: an automatic dependency update — "build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2".
