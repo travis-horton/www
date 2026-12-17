@@ -6,6 +6,7 @@ import { PolygonRace } from './PolygonRace';
 import { SeximalTimeKeeping } from './seximal_clock';
 import { BinaryNumerals } from './binary';
 import { StringArt } from './StringArt';
+import { Oaks } from './oaks/Oaks';
 
 export {
   PerlinNoise,
@@ -16,4 +17,5 @@ export {
   SeximalTimeKeeping,
   BinaryNumerals,
   StringArt,
+  Oaks,
 };

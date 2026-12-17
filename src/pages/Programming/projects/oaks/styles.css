@@ -1,0 +1,242 @@
+/*
+ * The oaks page. The site's own h1/h2, fonts and accent colour do most of the
+ * work; this adds the chart, the table and the sitelen pona subtitle.
+ */
+@font-face {
+  font-family: 'sitelen-pona';
+  src: url('/src/assets/fonts/nasin-nanpa-4.0.2-UCSUR.otf') format('opentype');
+}
+
+.oaks {
+  --oaks-mute: hsl(0, 0%, 40%);
+  --oaks-bad: hsl(4, 60%, 45%);
+}
+
+.oaks__title {
+  text-align: center;
+}
+
+.oaks__aka {
+  text-align: center;
+  color: var(--oaks-mute);
+  font-size: 18px;
+  margin: 4px 0 0 0;
+}
+
+.oaks__ark {
+  font-family: 'arkhip', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.oaks__sp {
+  font-family: 'sitelen-pona', 'gothic', serif;
+  font-size: 24px;
+  color: black;
+  margin-left: 6px;
+  vertical-align: -3px;
+}
+
+.oaks__sub {
+  text-align: center;
+  color: var(--oaks-mute);
+  margin: 10px 0 18px 0;
+}
+
+.oaks__hint {
+  color: var(--oaks-mute);
+  font-size: 14px;
+}
+
+.oaks__empty {
+  color: var(--oaks-mute);
+  text-align: center;
+  margin: 30px 0;
+}
+
+.oaks__error {
+  border: 1px solid var(--oaks-bad);
+  color: var(--oaks-bad);
+  padding: 10px 14px;
+}
+
+.oaks__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oaks__big {
+  font-size: 56px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.oaks__big small {
+  font-size: 22px;
+  color: var(--oaks-mute);
+  margin-left: 2px;
+}
+
+.oaks__seg button {
+  font: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  border: none;
+  background: none;
+  color: black;
+  padding: 4px 6px;
+  margin-left: 8px;
+  cursor: pointer;
+  border-bottom: 2px solid white;
+}
+
+.oaks__seg button.oaks__seg--on {
+  border-bottom-color: var(--main-accent-color);
+}
+
+/* The chart: an SVG stretched to the column, with the hover marks drawn on
+   top as plain boxes so the dot stays round however the SVG is stretched. */
+.oaks__chart {
+  position: relative;
+  margin: 14px 0 0 28px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+/* The seximal clock's stylesheet styles every svg on the site (grey
+   background, white fill, black hairline stroke); undo that here. */
+.oaks__chart svg {
+  background: none;
+  fill: none;
+  stroke: none;
+  width: 100%;
+  height: 180px;
+  display: block;
+  overflow: visible;
+}
+
+.oaks__chart text {
+  fill: var(--oaks-mute);
+  stroke: none;
+  font-size: 11px;
+  font-family: 'gothic', serif;
+}
+
+.oaks__grid {
+  stroke: var(--light-grey);
+  stroke-width: 1;
+}
+
+.oaks__line {
+  fill: none;
+  stroke: var(--main-accent-color);
+  stroke-width: 2;
+}
+
+.oaks__guide {
+  position: absolute;
+  top: 0;
+  height: 180px;
+  width: 1px;
+  background: hsl(0, 0%, 80%);
+  pointer-events: none;
+}
+
+.oaks__dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--main-accent-color);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--main-accent-color);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.oaks__tip {
+  position: absolute;
+  top: -6px;
+  transform: translate(-50%, -100%);
+  background: white;
+  border: 1px solid var(--light-grey);
+  padding: 3px 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.oaks__tip b {
+  font-weight: normal;
+  color: var(--main-accent-color);
+}
+
+.oaks__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.oaks__table th,
+.oaks__table td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--light-grey);
+}
+
+.oaks__table th {
+  font-weight: normal;
+  color: var(--oaks-mute);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.oaks__table .oaks__num {
+  text-align: right;
+}
+
+.oaks__table tbody tr {
+  cursor: pointer;
+}
+
+.oaks__table tbody tr:hover td {
+  background: var(--very-light-grey);
+}
+
+.oaks__dim td {
+  color: var(--oaks-mute);
+}
+
+.oaks__potbtn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.oaks__sel .oaks__potbtn {
+  color: var(--main-accent-color);
+}
+
+.oaks__light {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.oaks__light--ok {
+  background: var(--main-accent-color);
+}
+
+.oaks__light--bad {
+  background: var(--oaks-bad);
+}

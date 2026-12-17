@@ -183,6 +183,12 @@ jobs:
             # www_web. Both append to one file; each line is a single write.
             # No mkdir: the deploy user can't create dirs under /var/log, and
             # Docker creates a missing bind-mount source itself (as root).
+            # -v /var/lib/oaks (26.1216): the oaks' moisture log, which the
+            # watering rig's Pi uploads every 10 minutes (nginx.conf ②⅞), on
+            # BOTH containers, read-only. The folder must be made once by hand
+            # and owned by the deploy user, whose key for the Pi may only
+            # replace that one file. If Docker makes it instead (as root), the
+            # site still boots and the page says the readings aren't available.
             # create → connect → start, as in the sandbox: on the chat's
             # network first (docker's name server), on the proxy's default
             # network before starting (the proxy sees it complete at start).
@@ -199,6 +205,7 @@ jobs:
               -v /var/log/gcal-hook:/var/log/gcal-hook \
               -v /etc/gcal-hook:/etc/nginx/gcal:ro \
               -v /var/log/www:/var/log/www \
+              -v /var/lib/oaks:/srv/oaks:ro \
               "$IMAGE" >/dev/null
             docker network connect bridge web
             docker start web
@@ -207,6 +214,7 @@ jobs:
               -e LETSENCRYPT_HOST=www.travish.com -e VIRTUAL_PORT=80 \
               -e SERVER_TOKENS=off \
               -v /var/log/www:/var/log/www \
+              -v /var/lib/oaks:/srv/oaks:ro \
               "$IMAGE" >/dev/null
             docker network connect bridge www_web
             docker start www_web
