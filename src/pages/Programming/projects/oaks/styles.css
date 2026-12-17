@@ -10,6 +10,8 @@
 .oaks {
   --oaks-mute: hsl(0, 0%, 40%);
   --oaks-bad: hsl(4, 60%, 45%);
+  /* Green, not the accent magenta: beside the red dots it read as red. */
+  --oaks-ok: hsl(140, 50%, 36%);
 }
 
 .oaks__title {
@@ -234,7 +236,7 @@
 }
 
 .oaks__light--ok {
-  background: var(--main-accent-color);
+  background: var(--oaks-ok);
 }
 
 .oaks__light--bad {
