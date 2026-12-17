@@ -59,6 +59,10 @@ function ProgrammingContent() {
               <Link to={'/programming/string-art'}>String art</Link>
               {' — pins, thread and the curves they make'}
             </li>
+            <li>
+              <Link to={'/programming/oaks'}>The oaks</Link>
+              {' — my oak seedlings and the moisture in their soil, live'}
+            </li>
           </ul>
         </section>
         <section>

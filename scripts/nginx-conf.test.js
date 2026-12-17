@@ -41,6 +41,7 @@ const LOCATIONS = [
   '^~ /journal',
   '= /chat',
   '^~ /chat/',
+  '= /oaks/readings.csv',
   `~ ${BUILT}`,
   '= /v',
   '/',
@@ -57,6 +58,8 @@ const CACHE_CONTROL = {
   // its own Cache-Control; a second one from here would double it.
   '= /chat': null,
   '^~ /chat/': null,
+  // The oaks' readings (26.1216): replaced every 10 minutes by the Pi.
+  '= /oaks/readings.csv': ['no-store', 'always'],
   [`~ ${BUILT}`]: [IMMUTABLE],
   // The visit beacon (26.1213): an empty 204, never worth keeping.
   '= /v': ['no-store', 'always'],
