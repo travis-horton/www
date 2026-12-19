@@ -30,6 +30,10 @@ test.each([
   ['/clock', 'Clock'],
   ['/no-such-page', '404'],
   ['/blog/js-this', /^Javascript's/],
+  ['/blog/oaks-1', /^The Oaks, pt 1/],
+  ['/blog/oaks-2', /^The Oaks, pt 2/],
+  ['/blog/oaks-3', /^The Oaks, pt 3/],
+  ['/blog/oaks-4', /^The Oaks, pt 4/],
 ])(
   'the real app at %s renders under StrictMode without a console.error',
   async (path, heading) => {

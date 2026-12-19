@@ -2,6 +2,10 @@ import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 
 import JsThisBlog from './blog-posts/js-this.jsx';
+import Oaks1 from './blog-posts/oaks-1.jsx';
+import Oaks2 from './blog-posts/oaks-2.jsx';
+import Oaks3 from './blog-posts/oaks-3.jsx';
+import Oaks4 from './blog-posts/oaks-4.jsx';
 import TheFlipFlop1 from './blog-posts/the-flip-flop-1.jsx';
 import TheFirstBlog from './blog-posts/the-first-blog.jsx';
 import { NotFoundContent } from '../NotFound';
@@ -21,6 +25,38 @@ const BlogToc = () => (
     <h1 className="visually-hidden">Blog</h1>
     <table className="blog__table-of-contents">
       <tbody>
+        <tr>
+          <td>
+            <time>December 19, 2026</time>
+          </td>
+          <td>
+            <Link to="oaks-4">The Oaks, pt 4: Nine Sensors</Link>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <time>December 19, 2026</time>
+          </td>
+          <td>
+            <Link to="oaks-3">The Oaks, pt 3: Permission to Build</Link>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <time>December 19, 2026</time>
+          </td>
+          <td>
+            <Link to="oaks-2">The Oaks, pt 2: Seven! No, Nine</Link>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <time>December 19, 2026</time>
+          </td>
+          <td>
+            <Link to="oaks-1">The Oaks, pt 1: Pots of Dirt</Link>
+          </td>
+        </tr>
         <tr>
           <td>
             <time>October 18, 2019</time>
@@ -63,6 +99,22 @@ const Blog = () => (
   <main>
     <Routes>
       <Route index element={titled('Blog', <BlogToc />)} />
+      <Route
+        path="oaks-4"
+        element={titled('The Oaks, pt 4: Nine Sensors', <Oaks4 />)}
+      />
+      <Route
+        path="oaks-3"
+        element={titled('The Oaks, pt 3: Permission to Build', <Oaks3 />)}
+      />
+      <Route
+        path="oaks-2"
+        element={titled('The Oaks, pt 2: Seven! No, Nine', <Oaks2 />)}
+      />
+      <Route
+        path="oaks-1"
+        element={titled('The Oaks, pt 1: Pots of Dirt', <Oaks1 />)}
+      />
       <Route
         path="js-this"
         element={titled("JavaScript's this", <JsThisBlog />)}

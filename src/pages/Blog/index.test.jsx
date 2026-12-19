@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Blog from '.';
 
-test('the blog index links to each of its three posts', () => {
+test('the blog index links to each of its posts', () => {
   render(
     <MemoryRouter
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
@@ -12,7 +12,19 @@ test('the blog index links to each of its three posts', () => {
     </MemoryRouter>,
   );
 
-  // By name, not by count: the page has a fourth link, the neon button.
+  // By name, not by count: the page has one more link, the neon button.
+  expect(
+    screen.getByRole('link', { name: 'The Oaks, pt 4: Nine Sensors' }),
+  ).toHaveAttribute('href', '/oaks-4');
+  expect(
+    screen.getByRole('link', { name: 'The Oaks, pt 3: Permission to Build' }),
+  ).toHaveAttribute('href', '/oaks-3');
+  expect(
+    screen.getByRole('link', { name: 'The Oaks, pt 2: Seven! No, Nine' }),
+  ).toHaveAttribute('href', '/oaks-2');
+  expect(
+    screen.getByRole('link', { name: 'The Oaks, pt 1: Pots of Dirt' }),
+  ).toHaveAttribute('href', '/oaks-1');
   expect(
     screen.getByRole('link', { name: "JavaScript's this" }),
   ).toHaveAttribute('href', '/js-this');

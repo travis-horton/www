@@ -9,3 +9,20 @@
 td:not(:first-child) {
   padding-left: 2rem;
 }
+
+.blog__photo {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.blog__photo img {
+  height: auto;
+  max-height: 560px;
+  max-width: 100%;
+  width: auto;
+}
+
+.blog__photo figcaption {
+  font-size: 0.85em;
+  margin-top: 6px;
+}
