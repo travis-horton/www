@@ -16,16 +16,17 @@ const Oaks4 = () => (
       <div className="main">
         <h1 className="blog_title">The Oaks, pt 4: Nine Sensors</h1>
         <p>
-          A Raspberry Pi can&apos;t read these moisture sensors directly. They
-          need a little translator board in between, and the translator boards
-          come with their pins loose in the bag. So step one was soldering.
+          The Pi can&apos;t read the moisture sensors by itself; it needs a
+          little converter board in between, and those come with the pins not
+          attached. So I had to do some soldering.
         </p>
         <p>
-          My soldering iron ran on batteries, and it was not up to the job. I
-          dug up a plug-in one, and it was barely better: I did the first pin in
-          what I&apos;ll call a questionable way, which is to melt the solder
-          onto the iron, then dab it on the pin and hope. So I went to the store
-          and bought a real one. Much better!
+          My soldering iron is a battery-powered one, and it just didn&apos;t
+          get hot enough. I found another one in the house that plugs in, and
+          that was only a little better. I ended up doing the first pin in a
+          pretty questionable way: I melted the solder on the iron and then
+          touched it to the pin. Eventually I gave up and went and bought a new
+          one, and that made it so much easier.
         </p>
         <Photo
           src={solderedBoard}
@@ -33,12 +34,12 @@ const Oaks4 = () => (
           width={1200}
           height={900}
         >
-          The finished board. The big blob on the left is the questionable one.
+          That big blob on the left is the questionable one.
         </Photo>
         <p>
-          The first sensor went into the first pot, and it worked. A number!
-          From a tree! Then the rest of the parts showed up, and I spent an
-          evening on the rug with the other eight.
+          I got one sensor working in one pot, and a couple of days later most
+          of the rest of the parts showed up, so I sat down on the rug and did
+          the other eight in one night.
         </p>
         <Photo
           src={nineSensors}
@@ -46,7 +47,7 @@ const Oaks4 = () => (
           width={900}
           height={1200}
         >
-          Before.
+          Before...
         </Photo>
         <Photo
           src={breadboardWires}
@@ -54,13 +55,14 @@ const Oaks4 = () => (
           width={900}
           height={1200}
         >
-          After.
+          ...and after.
         </Photo>
         <p>
-          Amazingly, they all worked. Two of them were swapped, which I found
-          out by dipping one in a cup of water and watching the wrong pot get
-          wet. And then, right at the end of the night, the Pi dropped off the
-          WiFi, and that took another hour to figure out. :/
+          They all worked! I did have two of them swapped, which I figured out
+          when I dipped one in a cup of water and a different pot said it was
+          wet. And then the Pi&apos;s WiFi stopped working near the end of the
+          night, and that took an hour to debug. :/ But I got it all set up
+          eventually, and I put in a little fan too.
         </p>
         <Photo
           src={wiredSeedlings}
@@ -68,27 +70,27 @@ const Oaks4 = () => (
           width={1200}
           height={676}
         >
-          All nine, wired up, with a fan for a bit of a breeze.
+          All nine hooked up, with the fan on the left.
         </Photo>
         <p>
-          Now every pot reports in every ten minutes, and you can{' '}
-          <Link to="/programming/oaks">see the readings for yourself</Link>. One
-          thing I&apos;ve learned: the number depends a lot on where you stick
-          the sensor. I moved one in the same pot and it went from 38% to 69%.
-          So I trust the direction more than the number. A line going slowly
-          down is a pot drying out.
+          So now all nine pots get checked every ten minutes, and you can
+          actually <Link to="/programming/oaks">see the readings here</Link>.
+          One thing I&apos;ve learned is that the number depends a lot on
+          exactly where the sensor is: I took one out and put it back in the
+          same pot, and it went from 38% to 69%. So I don&apos;t really trust
+          the number itself, but if it&apos;s slowly going down, then that pot
+          is drying out.
         </p>
         <p>
-          You may have noticed that nothing in this post has watered a plant.
-          Correct! The Pi is keeping a diary of when it would have watered, and
-          I&apos;m still the one holding the watering can. But the pump and the
-          tubing are coming together, and the first few valves are here.
+          It&apos;s not watering anything yet, so I&apos;m still doing that part
+          by hand. But I&apos;ve got the pump hooked up to the first few
+          splitters, and four of the nine valves are here.
         </p>
         <Photo
           src={pumpAndTees}
           alt="A small pump connected to a chain of four black T-shaped tube splitters, next to a coil of clear tubing"
-          width={900}
-          height={1200}
+          width={1200}
+          height={900}
         />
         <Photo
           src={valves}
@@ -96,11 +98,12 @@ const Oaks4 = () => (
           width={1200}
           height={900}
         >
-          Four valves down, five to go.
+          Four down, five to go.
         </Photo>
         <p>
-          Next comes the part with actual water in it. I&apos;ll be testing that
-          with the hoses in a bucket.
+          Next I have to put it all together and test it with the tubes in a
+          bucket before I let it anywhere near the trees. I&apos;ll write
+          another one of these when there&apos;s actual water involved!
         </p>
         <hr />
         <p>

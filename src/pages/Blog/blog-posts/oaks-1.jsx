@@ -11,27 +11,32 @@ const Oaks1 = () => (
       <div className="main">
         <h1 className="blog_title">The Oaks, pt 1: Pots of Dirt</h1>
         <p>
-          The acorns came in the mail in early October. About sixteen of them,
-          coast live oak (<i>Quercus agrifolia</i>), which is the tree that gave
-          me the idea of having a bonsai in the first place.
+          The acorns came in the mail at the beginning of October: about 16 of
+          them, coast live oak (<i>Quercus agrifolia</i>). I had been looking at
+          a different kind of oak that would handle the Boise winters better,
+          but the coast live oak is the tree that got me excited about having a
+          bonsai in the first place, so I went with that one.
         </p>
         <p>
-          You can buy a bonsai that somebody else has already spent years on. I
-          went with acorns. It&apos;ll be ten years or so before this looks like
-          anything, so the best time to start was right away.
+          You can buy a bonsai that someone else has already put the years into,
+          but I wanted to start from the very beginning. It&apos;ll probably be
+          ten years before it looks like much of anything, so I figured I&apos;d
+          better get going.
         </p>
         <p>
-          First they go in a bowl of water for a day. The ones that sink are
-          good, and the ones that float are probably hollow, or have a weevil
-          living in them. Then they wait in the fridge in a damp bag, because an
-          acorn that dries out is a dead acorn.
+          I soaked them in water for a day (the ones that float are usually
+          hollow, or have a weevil in them), put them in the fridge in a damp
+          bag cause they can&apos;t dry out, and ordered a couple of the things
+          I needed. Then I went to Zamzows to pick up the rest, and I was ready
+          to go! Woohoo!
         </p>
         <p>
-          An oak sends down one long root before it bothers with anything above
-          ground, so the pots are skinny and tall. They got a gritty mix that
-          drains fast, and I tried a few different recipes. That&apos;s what the
-          flags are for. Each acorn goes in on its side, about an inch down, one
-          to a pot. Then you water it, and then you have a lot of pots of dirt.
+          The planting itself was pretty easy. Oaks send down one long root
+          before they do anything above ground, so the pots are the skinny, tall
+          kind. I tried a few different soil mixes, all of them pretty gritty so
+          they&apos;d drain well, and put in little flags so I&apos;d know which
+          was which. Then one acorn per pot, on its side, about an inch down,
+          and a good watering.
         </p>
         <Photo
           src={potsUnderThePiano}
@@ -39,29 +44,30 @@ const Oaks1 = () => (
           width={1200}
           height={900}
         >
-          Planting day. They lived under the piano.
+          Planting day. They live under the piano for now.
         </Photo>
         <p>
-          And then nothing happens, for a long time. What I&apos;d read said one
-          to three months before you see a shoot. The root is busy down there
-          the whole time (supposedly!), but you can&apos;t dig one up to check,
-          because the new root snaps. So there&apos;s no way to tell a pot
-          that&apos;s doing great from a pot with a dead acorn in it. They look
-          exactly the same. They look like dirt.
+          And then you wait. What I&apos;d read said anywhere from one to three
+          months before anything shows up, so patience is key. The root is
+          supposed to be growing down there that whole time, but you can&apos;t
+          dig one up to check on it because the root breaks really easily. So I
+          have a bunch of pots of dirt, and no way to know if anything is
+          actually happening in any of them.
         </p>
         <p>
-          Which made the watering kind of nerve-wracking. Too much and the acorn
-          rots. Too little and it dries out. The official technique is to stick
-          your finger in and water when the top inch is dry, every few days.
-          Less than a week in, I checked on them and was pretty sure I&apos;d
-          already let them get too dry. Turns out they dry out faster than every
-          three days. Had I just killed all of them? No idea! Ask me in two
-          months.
+          The part I&apos;m really unsure about is the water: too much and the
+          acorns rot, too little and they dry out. I&apos;m supposed to stick a
+          finger in every few days and water them if the top inch is dry. Well,
+          I checked on them six days in and I think I had already let them get
+          too dry; they dry out faster than every three days, it turns out. So I
+          may have killed all of them in the first week, but I won&apos;t find
+          that out for another couple of months. Ah well. I watered them, and
+          I&apos;ll have to be more consistent about it.
         </p>
-        <p>So I watered the dirt, and I waited.</p>
+        <p>We&apos;ll see!</p>
         <hr />
         <p>
-          Next: <Link to="/blog/oaks-2">pt 2, Seven! No, Nine</Link>
+          Next: <Link to="/blog/oaks-2">pt 2, Seven Seedlings!</Link>
         </p>
       </div>
     </article>

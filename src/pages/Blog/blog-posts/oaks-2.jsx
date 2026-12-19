@@ -10,15 +10,13 @@ const Oaks2 = () => (
   <div className="container">
     <article className="content">
       <div className="main">
-        <h1 className="blog_title">The Oaks, pt 2: Seven! No, Nine</h1>
+        <h1 className="blog_title">The Oaks, pt 2: Seven Seedlings!</h1>
         <p>
-          The day before Thanksgiving, forty-six days after I planted them, I
-          had seven seedlings. Oh my goodness! Seven!
-        </p>
-        <p>
-          A couple of weeks later I took a picture from above, counted again,
-          and it was nine. So about half of the acorns made it, even after the
-          early drought.
+          The day before Thanksgiving I had seven seedlings! It had been 46 days
+          since I planted them, and I was starting from &quot;I may have killed
+          all of these&quot;, so I was pretty excited. That&apos;s a little
+          under half of the acorns, and I&apos;m holding out hope that a few
+          more will come up.
         </p>
         <Photo
           src={firstLeaves}
@@ -26,14 +24,20 @@ const Oaks2 = () => (
           width={900}
           height={1200}
         >
-          Baby coast live oak leaves look a lot like holly.
+          One of the seven.
         </Photo>
         <p>
-          Now, about the watering. These are tall pots that drain out of the
-          bottom, and they were living on carpet. So every time they needed
-          water, all of them had to go outside. Carry the pots out, water each
-          one by hand, let them drain, carry the pots back in. Then do it again
-          in a few days, because they dry out fast.
+          They look like little holly plants right now, which I didn&apos;t
+          expect, but apparently that&apos;s just what the baby leaves look
+          like.
+        </p>
+        <p>
+          So now the watering is a little more serious, because there&apos;s
+          actually something to kill. The pots drain out the bottom and they
+          live on the carpet in the sunroom, so I have to take all of them
+          outside to water them: carry them out, water each one by hand, let
+          them drain, and carry them all back in. And then do it again a few
+          days later, because (as I learned) they dry out fast.
         </p>
         <Photo
           src={potsOutside}
@@ -41,30 +45,24 @@ const Oaks2 = () => (
           width={900}
           height={1200}
         >
-          Watering day. The flags are the different soil mixes.
+          Outside for a watering. The flags are for the different soil mixes.
         </Photo>
         <p>
-          It&apos;s honestly a nice little chore. But I like to travel, and
-          I&apos;d like to be gone for longer stretches. An oak tree
-          doesn&apos;t care about that. It wants a drink every few days for, you
-          know, the rest of its life.
+          That&apos;s fine when I&apos;m home, but I&apos;m going to be gone for
+          longer stretches, and the trees need water every few days whether
+          I&apos;m here or not. I could ask someone to do it, but I don&apos;t
+          really want to put anyone else in charge of them. I&apos;m still not
+          totally sure how much water they need myself, so I don&apos;t know
+          what I&apos;d even tell someone else to do.
         </p>
         <p>
-          The normal solution is to ask a friend. But I didn&apos;t really want
-          to put somebody else in charge of this. I&apos;m not even sure how
-          much water they need, so what would I write on the note? &quot;Put
-          your finger in all of these, and use your judgment&quot;? And if one
-          died, they&apos;d feel terrible, and it would probably have been my
-          fault anyway.
+          The other problem is light. The days are getting pretty short, and now
+          that the seedlings are up they need a lot of it, so I think I need to
+          get a grow light.
         </p>
         <p>
-          There was one more problem: light. It was December, the days were
-          short, and the seedlings were stretching out long and skinny toward
-          the window.
-        </p>
-        <p>
-          So they needed water, and light, and somebody around who never goes
-          anywhere. And I had a Raspberry Pi...
+          Anyway, I have a Raspberry Pi, and I&apos;ve started thinking about
+          whether it could do the watering for me...
         </p>
         <hr />
         <p>
