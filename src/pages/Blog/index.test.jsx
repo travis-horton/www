@@ -17,7 +17,7 @@ test('the blog index links to each of its posts', () => {
     screen.getByRole('link', { name: 'The Oaks, pt 4: Nine Sensors' }),
   ).toHaveAttribute('href', '/oaks-4');
   expect(
-    screen.getByRole('link', { name: 'The Oaks, pt 3: Permission to Build' }),
+    screen.getByRole('link', { name: 'The Oaks, pt 3: The Shelf and the Rig' }),
   ).toHaveAttribute('href', '/oaks-3');
   expect(
     screen.getByRole('link', { name: 'The Oaks, pt 2: Seven Seedlings!' }),

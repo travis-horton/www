@@ -38,7 +38,7 @@ const BlogToc = () => (
             <time>December 13, 2026</time>
           </td>
           <td>
-            <Link to="oaks-3">The Oaks, pt 3: Permission to Build</Link>
+            <Link to="oaks-3">The Oaks, pt 3: The Shelf and the Rig</Link>
           </td>
         </tr>
         <tr>
@@ -105,7 +105,7 @@ const Blog = () => (
       />
       <Route
         path="oaks-3"
-        element={titled('The Oaks, pt 3: Permission to Build', <Oaks3 />)}
+        element={titled('The Oaks, pt 3: The Shelf and the Rig', <Oaks3 />)}
       />
       <Route
         path="oaks-2"
