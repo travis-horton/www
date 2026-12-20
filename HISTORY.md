@@ -12,6 +12,23 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## December 2026
 
+**www #219: oak posts, part 3: a new title · oak posts, part 3: a shorter opening + 4 more** · [PR #219](https://github.com/travis-horton/www/pull/219) · merged 26.1220.1606 · v3.36.0
+- **[oak posts, part 3: a new title](https://github.com/travis-horton/www/pull/218)** · merged 26.1220.1606
+  Changed: "The Oaks, pt 3" is now called "The Shelf and the Rig", on the post, in the blog list, in the tab title, and in the links from parts 2 and 4. Its address is the same.
+- **[oak posts, part 3: a shorter opening](https://github.com/travis-horton/www/pull/217)** · merged 26.1220.1606
+  Changed: "The Oaks, pt 3" now opens with the seedling count; its first paragraph was taken out.
+- **[build(deps): bump the npm-minor-and-patch group with 5 updates](https://github.com/travis-horton/www/pull/216)** · merged 26.1220.1606
+  Behind the scenes: an automatic dependency update — "build(deps): bump the npm-minor-and-patch group with 5 updates".
+- **[the oak posts, final text](https://github.com/travis-horton/www/pull/215)** · merged 26.1220.1606
+  Fixed: the four oak posts on the blog were a first draft. All four are rewritten, and part 2 is now called "Seven Seedlings!". They are dated to when each part happened (26.1017, 26.1130, 26.1213 and 26.1219) instead of all on one day, part 3 links to the toki pona course, and the pump photo in part 4 is turned the right way up.
+  Try it: open https://www.travish.com/blog
+- **[four blog posts about the oaks](https://github.com/travis-horton/www/pull/214)** · merged 26.1220.1606
+  New: four posts on the blog, with photos: planting the acorns, the first seedlings, deciding to automate the watering and light, and wiring up nine moisture sensors. The last one links to the live oaks page.
+  Behind the scenes: location and camera details were removed from the photos, and the four new pages are in the list search engines read.
+  Try it: open https://www.travish.com/blog
+- **[the instructions stop naming the old front-door versions](https://github.com/travis-horton/www/pull/213)** · merged 26.1220.1606
+  Behind the scenes: the instructions page's note on hiding the web server's version number no longer says two old versions of the site's front-door program are still in use; both servers have run the newest one since 26.1109. Nothing on the site changes.
+
 **www #212: the oaks page · front-door versions relabelled in the instructions too · the visit log sees every page of a visit** · [PR #212](https://github.com/travis-horton/www/pull/212) · merged 26.1216.1859 · v3.35.0
 - **[the oaks page](https://github.com/travis-horton/www/pull/211)** · merged 26.1216.1859
   New: a page at https://www.travish.com/programming/oaks, linked under Claude projects on the software engineer page. It shows the latest soil moisture for the selected pot, a chart of the last 24 hours, 3 days or 9 days, and a table of every pot with its soil mix and whether its sensor answered. Hover over the chart or drag a finger along it to see any reading's value and time. The title is "the oaks", with "lipu kasi" beneath it in Arkhip and in sitelen pona.
