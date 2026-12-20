@@ -68,7 +68,7 @@ const Oaks2 = () => (
         <p>
           Previously: <Link to="/blog/oaks-1">pt 1, Pots of Dirt</Link>
           <br />
-          Next: <Link to="/blog/oaks-3">pt 3, Permission to Build</Link>
+          Next: <Link to="/blog/oaks-3">pt 3, The Shelf and the Rig</Link>
         </p>
       </div>
     </article>

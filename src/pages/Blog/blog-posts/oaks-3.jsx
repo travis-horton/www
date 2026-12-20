@@ -10,7 +10,7 @@ const Oaks3 = () => (
   <div className="container">
     <article className="content">
       <div className="main">
-        <h1 className="blog_title">The Oaks, pt 3: Permission to Build</h1>
+        <h1 className="blog_title">The Oaks, pt 3: The Shelf and the Rig</h1>
         <p>
           I took a picture of the seedlings from above and counted again, and
           there are actually nine of them! So about half of the acorns made it,
