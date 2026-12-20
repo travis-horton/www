@@ -13,11 +13,12 @@ const Oaks3 = () => (
         <h1 className="blog_title">The Oaks, pt 3: Permission to Build</h1>
         <p>
           The first step in building an automated watering system in your house
-          is getting permission from your wife. It&apos;s a fair thing to have
-          to ask about: I wanted to put a big wire shelf, a very bright light, a
+          is talking it over with your wife. It&apos;s a fair thing to have to
+          ask about: I wanted to put a big wire shelf, a very bright light, a
           pump, a tub of water, and a bunch of wires inside the house, all for
-          some trees that are about four inches tall. But I got the OK, so on to
-          the shopping. :)
+          some trees that are about four inches tall. We had a pretty civil
+          conversation about it (no convincing needed), and I got the OK, so on
+          to the shopping. :)
         </p>
         <p>
           Also, I took a picture of the seedlings from above and counted again,
