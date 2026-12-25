@@ -5,7 +5,7 @@
 #   bash scripts/proxy-smoke.sh <image> [<chat image>]   e.g. www_web:ci chat:ci
 #
 # ⚠️ FOR A THROWAWAY MACHINE ONLY (GitHub's runner). It starts a container
-# called `nginx-proxy` on ports 80 and 443, and it is never to be run on a
+# called `nginx-proxy` on port 80, and it is never to be run on a
 # server. It refuses to start where it finds what a server has: a container of
 # that name, a container called `proxy` or `acme` (the README's names for the
 # pair), any container of the proxy's or the certificate companion's image
@@ -48,7 +48,7 @@
 #
 # What it does NOT prove, and cannot: certificates. No certificate is issued
 # here, the companion container (acme-companion) is not started, port 443 is
-# not asked anything, and nothing shows that the volumes already on a server
+# neither claimed nor asked anything (scripts/proxy-smoke.ports.yml says why), and nothing shows that the volumes already on a server
 # (its certificates, its vhost.d files) carry over to the new containers.
 #
 # One PASS or FAIL line per assert; exit 1 if any failed. Everything it started
@@ -59,6 +59,7 @@ IMAGE="${1:?usage: bash scripts/proxy-smoke.sh <image> [<chat image>]}"
 CHAT_IMAGE="${2:-}"
 here="$(cd "$(dirname "$0")" && pwd)"
 COMPOSE="$here/../reverse-proxy/docker-compose.yml"
+PORTS="$here/proxy-smoke.ports.yml"
 PROJECT=www-proxy-rehearsal
 # The name the compose file gives the proxy, and the one the sandbox deploy
 # addresses with `docker exec`.
@@ -98,7 +99,7 @@ fails=0
 remove_everything() {
   docker rm -f "$WEB" "$WWW" "$CHAT" >/dev/null 2>&1 || true
   docker network rm "$NET" >/dev/null 2>&1 || true
-  docker compose -p "$PROJECT" -f "$COMPOSE" down -v >/dev/null 2>&1 || true
+  docker compose -p "$PROJECT" -f "$COMPOSE" -f "$PORTS" down -v >/dev/null 2>&1 || true
 }
 
 cleanup() {
@@ -272,10 +273,14 @@ echo "== image: $IMAGE behind the proxy of reverse-proxy/docker-compose.yml"
 grep -E '^ *image:' "$COMPOSE" || true
 
 echo "== 1. the proxy starts (only the proxy; the certificate companion is not started)"
-if docker compose -p "$PROJECT" -f "$COMPOSE" up -d "$PROXY"; then
+if docker compose -p "$PROJECT" -f "$COMPOSE" -f "$PORTS" up -d "$PROXY"; then
   pass "docker compose up -d $PROXY"
 else
   fail "docker compose up -d $PROXY"
+  # A port that is already taken is the one failure docker does not explain:
+  # say what holds it (process names need root; without it, the ports alone).
+  echo "Listening on this machine:"
+  sudo -n ss -ltnp 2>/dev/null || ss -ltn 2>/dev/null || echo "(ss is not available)"
   echo "== $passes passed, $fails failed"
   exit 1
 fi
