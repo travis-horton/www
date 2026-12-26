@@ -199,10 +199,14 @@ start_site() {
 }
 
 # start_chat: the chat as the deploys start it. Its name here is the
-# rehearsal's own; `chat` is what nginx.conf asks for, given as an alias.
+# rehearsal's own; `chat` is what nginx.conf asks for, given as an alias. Its
+# limits are the deploys' (26.1226, scripts/chat-limits.test.js).
 start_chat() {
   docker run -d --name "$CHAT" --network "$NET" --network-alias chat \
-    -e BASE_PATH=/chat -e PORT=8081 "$CHAT_IMAGE" >/dev/null
+    -e BASE_PATH=/chat -e PORT=8081 \
+    --memory 128m --pids-limit 100 --cap-drop ALL \
+    --security-opt no-new-privileges --read-only \
+    "$CHAT_IMAGE" >/dev/null
 }
 
 # wait_for_site: up to 60 s for the proxy to answer 200 for www.

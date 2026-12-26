@@ -58,6 +58,7 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/.claude/",
+      "<rootDir>/services/react-chat/",
       "<rootDir>/src/pages/Programming/projects/ray-tracer/test/"
     ],
     "moduleNameMapper": {

@@ -164,6 +164,8 @@ jobs:
             if [ -n "$CHAT_IMAGE" ]; then
               docker run --restart unless-stopped --name chat --network www-chat \
                 -e BASE_PATH=/chat -e PORT=8081 \
+                --memory 128m --pids-limit 100 --cap-drop ALL \
+                --security-opt no-new-privileges --read-only \
                 -d "$CHAT_IMAGE"
             fi
             mkdir -p /var/log/gcal-hook

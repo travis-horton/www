@@ -169,7 +169,10 @@ routes to it directly: the site's nginx passes `/chat/` to it (`nginx/nginx.conf
 is down, only `/chat/` fails (502); the site keeps answering. nothing in it is saved: every deploy
 or restart starts the chat empty. its image is built by the sandbox deploy, in the same Docker Hub
 repository as the site's, tagged `chat-<commit>` and, once the sandbox is up, `chat-tree-<hash>`,
-which production pulls.
+which production pulls. it runs with limits (26.1226): 128 MB of memory, 100 processes, a read-only
+disk and no extra privileges. a chat that ever needs to write a file, or more memory, needs them
+changed in both deploy workflows and `scripts/proxy-smoke.sh`; `scripts/chat-limits.test.js` keeps
+the three the same.
 
 since 26.1014 (M-146) `web` and `www_web` are also started with `-e SERVER_TOKENS=off`. the proxy
 reads it from the container that announces a host and writes `server_tokens off;` into that host's

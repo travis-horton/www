@@ -191,8 +191,14 @@ jobs:
             docker network create www-chat >/dev/null 2>&1 || true
             # Started BEFORE the site, so the site finds it from its first
             # request. In memory only: every deploy starts it empty.
+            # The limits (26.1226): the chat keeps everything in memory, writes no
+            # file and starts no other program, so it runs with 128 MB, 100
+            # processes, a read-only disk and no extra privileges. The same in both
+            # deploys and the rehearsal (scripts/chat-limits.test.js).
             docker run --restart unless-stopped --name chat --network www-chat \
               -e BASE_PATH=/chat -e PORT=8081 \
+              --memory 128m --pids-limit 100 --cap-drop ALL \
+              --security-opt no-new-privileges --read-only \
               -d "$CHAT_IMAGE"
             mkdir -p /var/log/gcal-hook
             # -v: the gcal push receiver's log must outlive the container, which
