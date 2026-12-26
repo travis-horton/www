@@ -40,8 +40,7 @@ export const StringArt = () => {
   return (
     <div>
       <p className="description">
-        Pins, thread and the curves they make. Built with Claude on 26.1128, and
-        shown here exactly as it made it.
+        Pins, thread and the curves they make. Built with Claude on 26.1128.
       </p>
       <iframe
         ref={frame}

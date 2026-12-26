@@ -115,3 +115,19 @@ test('the string-art page renders the page in an iframe', () => {
     'Pins and Thread: geometric string art',
   );
 });
+
+test('the string-art caption no longer says the page is exactly as Claude made it (26.1226)', () => {
+  const { container } = render(
+    <MemoryRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      initialEntries={['/programming/string-art']}
+    >
+      <Routes>
+        <Route path="/programming/*" element={<Programming />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+  expect(container.querySelector('p.description')).toHaveTextContent(
+    /^Pins, thread and the curves they make\. Built with Claude on 26\.1128\.$/,
+  );
+});
