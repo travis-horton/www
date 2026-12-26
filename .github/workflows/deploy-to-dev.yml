@@ -225,12 +225,13 @@ jobs:
             # it from the container that announces the host and writes
             # `server_tokens off;` into that host's server block, so the
             # Server header says `nginx` with no version. Every nginx-proxy
-            # since 0.9.1 (commit fb7a1121, 2021-05) reads it, the droplets'
-            # 2021/2022 proxies included, so it takes effect at this deploy
-            # (README, "docker notes"). Never ALSO write server_tokens into
-            # vhost.d: the proxy includes that file inside the same server
-            # block, nginx refuses the directive twice, and the whole proxy
-            # config stops loading. scripts/server-tokens.test.js guards both.
+            # since 0.9.1 (commit fb7a1121, 2021-05) reads it, the latest one
+            # both servers have run since 26.1109 included, so each deploy
+            # brings it along (README, "docker notes"). Never ALSO write
+            # server_tokens into vhost.d: the proxy includes that file inside
+            # the same server block, nginx refuses the directive twice, and the
+            # whole proxy config stops loading. scripts/server-tokens.test.js
+            # guards both.
             docker create --restart unless-stopped --name web --network www-chat \
               -e VIRTUAL_HOST=kiddspazz.com \
               -e LETSENCRYPT_HOST=kiddspazz.com -e VIRTUAL_PORT=80 \
