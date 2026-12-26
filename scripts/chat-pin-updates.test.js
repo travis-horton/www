@@ -17,6 +17,7 @@ test("Dependabot watches the chat's submodule, and proposes it to dev", () => {
     .split(/^ {2}- package-ecosystem: /m)
     .find((text) => text.startsWith('gitsubmodule'));
   expect(entry).toMatch(/^ {4}target-branch: dev$/m);
+  expect(entry).toMatch(/^ {4}allow:$/m); // ignore: would do the opposite
 
   const names = [...entry.matchAll(/^ +- dependency-name: (\S+)$/gm)];
   expect(names.map(([, name]) => name)).toEqual(['services/react-chat']);
