@@ -13,5 +13,5 @@ src/pages/Programming/projects/seximal_clock
 services/react-chat
 # the Zig backend
 api
-# the string-art page is kept exactly as Claude made it (26.1128)
+# the string-art page keeps the formatting Claude made it with (26.1128)
 src/pages/Programming/projects/string-art/
