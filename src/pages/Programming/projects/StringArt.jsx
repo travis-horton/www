@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
-// The page itself is one self-contained HTML file, kept exactly as Claude
-// made it on claude.ai (26.1128); only a document head was added around it.
+// The page itself is one self-contained HTML file. Claude made it on claude.ai
+// (26.1128); it was then restyled to match the site, with calmer defaults.
 // `url:` makes the bundler copy it with a content hash in its name, like every
 // other built file, so it rides the long-cache rule in nginx.conf.
 import pageUrl from 'url:./string-art/string-art.html';
@@ -40,8 +40,7 @@ export const StringArt = () => {
   return (
     <div>
       <p className="description">
-        Pins, thread and the curves they make. Built with Claude on 26.1128, and
-        shown here exactly as it made it.
+        Pins, thread and the curves they make. Built with Claude on 26.1128.
       </p>
       <iframe
         ref={frame}

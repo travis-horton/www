@@ -1,0 +1,12 @@
+# Laid over reverse-proxy/docker-compose.yml by scripts/proxy-smoke.sh, and by
+# nothing else. The rehearsal claims port 80 only: it never asks port 443
+# anything (no certificate is issued there), and some of GitHub's machines run a
+# program of their own on it (`outbound-proxy` on 127.0.0.2:443, seen on 2 of 20
+# machines on 26.1225), which stopped the proxy from starting at all:
+# checks runs 50692573948 (26.1220) and 51857971026 (26.1225), both "failed to
+# bind host port 0.0.0.0:443/tcp: address already in use".
+# `!override` replaces the list of ports; without it compose would add to it.
+services:
+    nginx-proxy:
+        ports: !override
+            - "80:80"

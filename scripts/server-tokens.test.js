@@ -14,9 +14,9 @@
  * proxy writes `server_tokens off;` into that host's server block and the
  * header says `nginx`, with no version (nginx-proxy 1.11.6, nginx.tmpl, the
  * `Env.SERVER_TOKENS` lookup and the two `server_tokens` lines it feeds).
- * The 2021/2022 proxies still on the servers (nginx 1.21.1 and 1.21.6, so
- * nginx-proxy 0.9.2 or later) read it too, so it takes effect at the next
- * deploy to each server (README, "docker notes").
+ * The `latest` proxy both servers have run since the 26.1109 rebuilds reads
+ * it too, so each deploy brings it along; on 26.1219 both servers answered
+ * `server: nginx` (README, "docker notes").
  *
  * These read the two deploy workflows, the proxy rehearsal and the compose
  * file as TEXT and fail when:

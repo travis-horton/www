@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { ago, latestByPot, parseReadings, sensorWord, stamp } from './readings';
 
@@ -15,61 +15,77 @@ const RANGES = [
   { hours: 216, label: '9 days' },
 ];
 const W = 600;
-const H = 180;
-const yOf = (v) => 170 - (v / 100) * 160;
+const H = 260;
+const yOf = (v) => H - 10 - (v / 100) * (H - 20);
+
+// One colour per pot, by its place in the table, so a pot keeps its colour
+// whichever others are showing. The first is the site's accent.
+const COLORS = [
+  'hsl(302, 79%, 37%)',
+  'hsl(210, 80%, 42%)',
+  'hsl(28, 95%, 45%)',
+  'hsl(140, 55%, 32%)',
+  'hsl(2, 75%, 48%)',
+  'hsl(185, 85%, 35%)',
+  'hsl(25, 45%, 35%)',
+  'hsl(48, 95%, 38%)',
+  'hsl(0, 0%, 35%)',
+];
 
 // sitelen pona: lipu, kasi (the same codepoints as /learn's word list).
 const LIPU_KASI = '\u{F192A} \u{F1917}';
 
-const Chart = ({ points, hours, now }) => {
-  const wrap = useRef(null);
+// lines: [{ pot, color, points }], one per checked pot.
+const Chart = ({ lines, hours, now }) => {
   const [hover, setHover] = useState(null);
   const since = now - hours * 3600e3;
   const xOf = (t) => ((t - since) / (hours * 3600e3)) * W;
+  const drawn = lines.filter((l) => l.points.length > 1);
 
-  const show = useCallback(
-    (clientX) => {
-      if (!wrap.current || points.length === 0) return;
-      const r = wrap.current.getBoundingClientRect();
-      const fx = ((clientX - r.left) / r.width) * W;
-      let best = points[0];
-      points.forEach((p) => {
-        if (Math.abs(xOf(p.t) - fx) < Math.abs(xOf(best.t) - fx)) best = p;
-      });
-      setHover({
-        p: best,
-        px: (xOf(best.t) / W) * r.width,
-        width: r.width,
-      });
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- xOf is rebuilt from these three every render
-    [points, hours, now],
-  );
-
-  if (points.length < 2) {
-    return <p className="oaks__empty">not enough readings in this range yet</p>;
+  if (drawn.length === 0) {
+    return (
+      <p className="oaks__empty">
+        {lines.length === 0
+          ? 'check a pot below to chart it'
+          : 'not enough readings in this range yet'}
+      </p>
+    );
   }
 
-  const line = points
-    .map((r) => `${xOf(r.t).toFixed(1)},${yOf(r.pct).toFixed(1)}`)
-    .join(' ');
+  // Each line's reading nearest in time to the pointer, then whichever of
+  // those is nearest in height.
+  const show = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const fx = ((e.clientX - r.left) / r.width) * W;
+    const fy = e.clientY - r.top;
+    const near = drawn.map((l) => ({
+      pot: l.pot,
+      color: l.color,
+      p: l.points.reduce((a, b) =>
+        Math.abs(xOf(b.t) - fx) < Math.abs(xOf(a.t) - fx) ? b : a,
+      ),
+    }));
+    const best = near.reduce((a, b) =>
+      Math.abs(yOf(b.p.pct) - fy) < Math.abs(yOf(a.p.pct) - fy) ? b : a,
+    );
+    setHover({ ...best, px: (xOf(best.p.t) / W) * r.width, width: r.width });
+  };
   const tipLeft = hover
-    ? Math.min(Math.max(hover.px, 70), hover.width - 70)
+    ? Math.min(Math.max(hover.px, 100), hover.width - 100)
     : 0;
 
   return (
     <div
       className="oaks__chart"
-      ref={wrap}
-      onPointerMove={(e) => show(e.clientX)}
-      onPointerDown={(e) => show(e.clientX)}
+      onPointerMove={show}
+      onPointerDown={show}
       onPointerLeave={() => setHover(null)}
     >
       <svg
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="none"
         role="img"
-        aria-label={`moisture over the last ${hours} hours`}
+        aria-label={`moisture over the last ${hours} hours: ${drawn.map((l) => l.pot).join(', ')}`}
       >
         {[0, 25, 50, 75, 100].map((v) => (
           <g key={v}>
@@ -86,21 +102,35 @@ const Chart = ({ points, hours, now }) => {
             </text>
           </g>
         ))}
-        <polyline
-          points={line}
-          className="oaks__line"
-          vectorEffect="non-scaling-stroke"
-        />
+        {drawn.map((l) => (
+          <polyline
+            key={l.pot}
+            points={l.points
+              .map((r) => `${xOf(r.t).toFixed(1)},${yOf(r.pct).toFixed(1)}`)
+              .join(' ')}
+            className="oaks__line"
+            style={{ stroke: l.color }}
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
       </svg>
       {hover && (
         <>
           <div className="oaks__guide" style={{ left: hover.px }} />
           <div
             className="oaks__dot"
-            style={{ left: hover.px, top: yOf(hover.p.pct) }}
+            style={{
+              left: hover.px,
+              top: yOf(hover.p.pct),
+              background: hover.color,
+              boxShadow: `0 0 0 1px ${hover.color}`,
+            }}
           />
           <div className="oaks__tip" style={{ left: tipLeft }}>
-            <b>{hover.p.pct.toFixed(1)}%</b> · {stamp(hover.p.t)}
+            <b style={{ color: hover.color }}>
+              {hover.pot} {hover.p.pct.toFixed(1)}%
+            </b>{' '}
+            · {stamp(hover.p.t)}
           </div>
         </>
       )}
@@ -111,7 +141,8 @@ const Chart = ({ points, hours, now }) => {
 export const Oaks = () => {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
-  const [pot, setPot] = useState('pot-1');
+  // The checked pots; null until a box is touched, meaning all of them.
+  const [picked, setPicked] = useState(null);
   const [hours, setHours] = useState(24);
   // The time of the last load: the chart's right edge. Kept in state, not
   // read while drawing, so a redraw never moves the chart by itself.
@@ -143,11 +174,26 @@ export const Oaks = () => {
   }, []);
 
   const latest = rows ? latestByPot(rows) : [];
-  const cur = latest.find((r) => r.pot === pot);
+  const all = latest.map((r) => r.pot);
+  const checked = picked ? all.filter((p) => picked.includes(p)) : all;
+  const colorOf = (p) => COLORS[all.indexOf(p) % COLORS.length];
+  const toggle = (p) =>
+    setPicked(
+      checked.includes(p) ? checked.filter((q) => q !== p) : [...checked, p],
+    );
+  // With one pot checked, the page shows its name and its number up large.
+  const cur =
+    checked.length === 1 ? latest.find((r) => r.pot === checked[0]) : null;
   const since = now - hours * 3600e3;
-  const points = rows
-    ? rows.filter((r) => r.pot === pot && r.pct !== null && r.t >= since)
-    : [];
+  const lines = checked.map((p) => ({
+    pot: p,
+    color: colorOf(p),
+    points: rows.filter((r) => r.pot === p && r.pct !== null && r.t >= since),
+  }));
+  const newest = latest.reduce((a, r) => (!a || r.t > a.t ? r : a), null);
+  let heading = `${checked.length} pots`;
+  if (checked.length === all.length) heading = 'all the pots';
+  if (cur) heading = cur.label ? `${cur.pot} · ${cur.label}` : cur.pot;
 
   return (
     <div className="oaks">
@@ -176,10 +222,7 @@ export const Oaks = () => {
       {rows && (
         <>
           <div className="oaks__row">
-            <h2>
-              {pot}
-              {cur && cur.label ? ` · ${cur.label}` : ''}
-            </h2>
+            <h2>{heading}</h2>
             <div className="oaks__seg">
               {RANGES.map((r) => (
                 <button
@@ -195,18 +238,32 @@ export const Oaks = () => {
             </div>
           </div>
           <div className="oaks__row">
-            <div className="oaks__big">
-              {cur && cur.pct !== null ? cur.pct.toFixed(1) : '—'}
-              <small>%</small>
+            {cur && (
+              <div className="oaks__big">
+                {cur.pct !== null ? cur.pct.toFixed(1) : '—'}
+                <small>%</small>
+              </div>
+            )}
+            <div className="oaks__hint">
+              {newest ? `last read ${ago((cur || newest).t, now)}` : ''}
             </div>
-            <div className="oaks__hint">{cur ? ago(cur.t, now) : ''}</div>
           </div>
-          <Chart points={points} hours={hours} now={now} />
+          <Chart lines={lines} hours={hours} now={now} />
           <p className="oaks__hint">
             0% is as dry as open air; 100% is as wet as a cup of water.
           </p>
 
-          <h2>every pot</h2>
+          <div className="oaks__row">
+            <h2>every pot</h2>
+            <div className="oaks__seg">
+              <button type="button" onClick={() => setPicked(all)}>
+                check all
+              </button>
+              <button type="button" onClick={() => setPicked([])}>
+                clear
+              </button>
+            </div>
+          </div>
           <table className="oaks__table">
             <thead>
               <tr>
@@ -220,20 +277,22 @@ export const Oaks = () => {
               {latest.map((r) => (
                 <tr
                   key={r.pot}
-                  className={[
-                    r.status === 'ok' ? '' : 'oaks__dim',
-                    r.pot === pot ? 'oaks__sel' : '',
-                  ].join(' ')}
-                  onClick={() => setPot(r.pot)}
+                  className={r.status === 'ok' ? '' : 'oaks__dim'}
                 >
                   <td>
-                    <button
-                      type="button"
-                      className="oaks__potbtn"
-                      onClick={() => setPot(r.pot)}
-                    >
+                    <label className="oaks__pick">
+                      <input
+                        type="checkbox"
+                        checked={checked.includes(r.pot)}
+                        onChange={() => toggle(r.pot)}
+                        style={{ accentColor: colorOf(r.pot) }}
+                      />
+                      <span
+                        className="oaks__swatch"
+                        style={{ background: colorOf(r.pot) }}
+                      />
                       {r.pot}
-                    </button>
+                    </label>
                   </td>
                   <td>{r.label || '—'}</td>
                   <td>
@@ -249,7 +308,7 @@ export const Oaks = () => {
               ))}
             </tbody>
           </table>
-          <p className="oaks__hint">Choose a pot to chart it.</p>
+          <p className="oaks__hint">Check the pots you want on the chart.</p>
         </>
       )}
     </div>

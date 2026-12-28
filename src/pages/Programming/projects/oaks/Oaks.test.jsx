@@ -65,28 +65,76 @@ describe('the page', () => {
     delete global.fetch;
   });
 
-  test('shows pot-1, the table and a chart from the served log', async () => {
+  const THREE = [
+    'pot-9,,,,fault',
+    `${iso(30)},pot-1,"peat, perlite",15402,42.3,ok`,
+    `${iso(30)},pot-2,,12000,61.0,ok`,
+    `${iso(30)},pot-3,,,,fault`,
+    `${iso(10)},pot-1,"peat, perlite",15383,38.5,ok`,
+    `${iso(10)},pot-2,,12100,60.2,ok`,
+    `${iso(10)},pot-3,,,,fault`,
+    '',
+  ].join('\n');
+  const show = async (csv) => {
     global.fetch = jest.fn(() =>
-      Promise.resolve({ ok: true, text: () => Promise.resolve(CSV) }),
+      Promise.resolve({ ok: true, text: () => Promise.resolve(csv) }),
     );
     const { container } = render(<Oaks />);
-    expect(global.fetch).toHaveBeenCalledWith(READINGS_URL, {
-      cache: 'no-store',
-    });
     await waitFor(() =>
       expect(screen.getByText('every pot')).toBeInTheDocument(),
     );
+    return container;
+  };
+  const chartLines = (c) =>
+    Array.from(c.querySelectorAll('.oaks__chart polyline'));
+  const box = (name) => screen.getByRole('checkbox', { name });
+
+  test('starts with every pot checked, all on one chart', async () => {
+    const c = await show(THREE);
+    expect(global.fetch).toHaveBeenCalledWith(READINGS_URL, {
+      cache: 'no-store',
+    });
     expect(
       screen.getByRole('heading', { level: 1, name: 'the oaks' }),
     ).toBeInTheDocument();
-    expect(container.querySelector('.oaks__big')).toHaveTextContent('38.5%');
-    expect(screen.getByText('no sensor plugged in')).toBeInTheDocument();
-    expect(container.querySelector('.oaks__chart polyline')).not.toBeNull();
+    ['pot-1', 'pot-2', 'pot-3'].forEach((p) => expect(box(p)).toBeChecked());
+    // pot-3 has no readings, so it gets no line.
+    const strokes = chartLines(c).map((l) => l.style.stroke);
+    expect(strokes).toHaveLength(2);
+    expect(new Set(strokes).size).toBe(2);
+    expect(screen.getByText('no board connected')).toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: 'pot-2' }));
+  test('unchecking a pot takes only its line away', async () => {
+    const c = await show(THREE);
+    const second = chartLines(c)[1].style.stroke;
+    fireEvent.click(box('pot-1'));
+    expect(box('pot-1')).not.toBeChecked();
+    expect(chartLines(c).map((l) => l.style.stroke)).toEqual([second]);
+    fireEvent.click(box('pot-1'));
+    expect(chartLines(c)).toHaveLength(2);
+  });
+
+  test('one pot checked: its name and number are shown large', async () => {
+    const c = await show(THREE);
+    expect(c.querySelector('.oaks__big')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'clear' }));
     expect(
-      screen.getByRole('heading', { level: 2, name: 'pot-2' }),
+      screen.getByText('check a pot below to chart it'),
     ).toBeInTheDocument();
+    fireEvent.click(box('pot-1'));
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'pot-1 · peat, perlite' }),
+    ).toBeInTheDocument();
+    expect(c.querySelector('.oaks__big')).toHaveTextContent('38.5%');
+    fireEvent.click(screen.getByRole('button', { name: 'check all' }));
+    expect(chartLines(c)).toHaveLength(2);
+  });
+
+  test('a checked pot with no readings says so', async () => {
+    await show(CSV);
+    fireEvent.click(screen.getByRole('button', { name: 'clear' }));
+    fireEvent.click(box('pot-2'));
     expect(
       screen.getByText('not enough readings in this range yet'),
     ).toBeInTheDocument();

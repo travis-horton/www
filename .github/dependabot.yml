@@ -5,7 +5,7 @@
 # once a week it opens pull requests that move a pin, and each one is tested by
 # the checks workflow like any other pull request.
 #
-# ⚠️ target-branch is dev on all three, because main only takes releases from
+# ⚠️ target-branch is dev on all four, because main only takes releases from
 # dev. This moves the VERSION-update pull requests configured here. Dependabot's
 # SECURITY-update pull requests are a separate repository setting and always
 # open against the default branch (main): re-target those to dev by hand.
@@ -52,3 +52,18 @@ updates:
         update-types:
           - minor
           - patch
+
+  # The chat (26.1226): services/react-chat, a git submodule pinned to one
+  # commit of travis-horton/react-chat. A pull request moves the pin to that
+  # repository's newest version; its `image` check builds that chat and holds a
+  # conversation with it. Merged by hand like the rest: react-chat merges its
+  # own library updates unattended, so this is where a person looks first.
+  # The other submodules (the project pages) are left out on purpose.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    allow:
+      # Dependabot's name for a submodule is its path in .gitmodules.
+      - dependency-name: services/react-chat

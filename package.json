@@ -29,7 +29,7 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.8",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^8.1.5",
     "@babel/preset-typescript": "^8.1.8",
@@ -44,20 +44,21 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "parcel": "^2.12.0",
     "prettier": "^3.10.3",
     "process": "^0.11.10",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   },
   "jest": {
     "testEnvironment": "jsdom",
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/.claude/",
+      "<rootDir>/services/react-chat/",
       "<rootDir>/src/pages/Programming/projects/ray-tracer/test/"
     ],
     "moduleNameMapper": {
