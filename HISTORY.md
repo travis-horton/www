@@ -12,6 +12,27 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## December 2026
 
+**www #227: build(deps-dev): bump the npm-minor-and-patch group with 3 updates · word when the chat has a new version + 4 more** · [PR #227](https://github.com/travis-horton/www/pull/227) · merged 26.1227.2043 · v3.37.0
+- **[build(deps-dev): bump the npm-minor-and-patch group with 3 updates](https://github.com/travis-horton/www/pull/225)** · merged 26.1227.2043
+  Behind the scenes: an automatic dependency update — "build(deps-dev): bump the npm-minor-and-patch group with 3 updates".
+- **[word when the chat has a new version](https://github.com/travis-horton/www/pull/224)** · merged 26.1227.2043
+  Behind the scenes: once a week, GitHub now checks whether the chat has a newer version and, if so, opens a pull request that moves the website to it. Each one is tested like any other change and is never merged automatically.
+- **[Current version](https://github.com/travis-horton/www/commit/bc21933)** · merged 26.1227.2043
+  Behind the scenes: the chat now runs its current version, with the latest updates of the libraries it is built on. It looks and works the same.
+  Try it: open https://www.travish.com/chat/ in two browser windows, join with a different name in each, and say hello.
+- **[A fixed share of the server](https://github.com/travis-horton/www/commit/48d277a)** · merged 26.1227.2043
+  Behind the scenes: the chat now runs with a set amount of memory and a read-only disk, and an automatic check keeps the practice site and the real site the same.
+- **[the string-art caption is accurate again](https://github.com/travis-horton/www/pull/222)** · merged 26.1227.2043
+  Fixed: the line above the string-art page said the page is shown exactly as Claude made it, but it was restyled to match the site on the day it went up. It now reads "Pins, thread and the curves they make. Built with Claude on 26.1128."
+  Behind the scenes: added an automatic check of that wording, and corrected six notes in the code. Four described the site's front-door program as it was before both servers moved to the newest version on 26.1109; two still said the string-art page is exactly as Claude made it.
+  Try it: open https://www.travish.com/programming/string-art
+- **[a website check that sometimes failed for no reason](https://github.com/travis-horton/www/pull/221)** · merged 26.1227.2043
+  Fixed: the automatic check that tries out the website's front door before a release sometimes went red although nothing was wrong with the site. It was reserving a connection it never used, and some of GitHub's machines already use that one themselves. It no longer reserves it.
+  Behind the scenes: if the front door ever fails to start again, the check now says which program is in the way.
+- **[compare the oaks on one chart](https://github.com/travis-horton/www/pull/220)** · merged 26.1227.2043
+  New: on the oaks page, each pot has a checkbox, and every checked pot is drawn on the same moisture chart in its own colour. The page opens with all of them checked; "clear" and "check all" are above the table, and pointing at a line names the pot, its moisture and the time.
+  Try it: open https://www.travish.com/programming/oaks, press "clear", then check two pots to compare them.
+
 **www #219: oak posts, part 3: a new title · oak posts, part 3: a shorter opening + 4 more** · [PR #219](https://github.com/travis-horton/www/pull/219) · merged 26.1220.1606 · v3.36.0
 - **[oak posts, part 3: a new title](https://github.com/travis-horton/www/pull/218)** · merged 26.1220.1606
   Changed: "The Oaks, pt 3" is now called "The Shelf and the Rig", on the post, in the blog list, in the tab title, and in the links from parts 2 and 4. Its address is the same.
