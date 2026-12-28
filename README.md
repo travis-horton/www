@@ -172,7 +172,8 @@ repository as the site's, tagged `chat-<commit>` and, once the sandbox is up, `c
 which production pulls. it runs with limits (26.1226): 128 MB of memory, 100 processes, a read-only
 disk and no extra privileges. a chat that ever needs to write a file, or more memory, needs them
 changed in both deploy workflows and `scripts/proxy-smoke.sh`; `scripts/chat-limits.test.js` keeps
-the three the same.
+the three the same. a new version of the chat arrives as a weekly pull request from Dependabot that
+moves the submodule's pin; it is merged by hand.
 
 since 26.1014 (M-146) `web` and `www_web` are also started with `-e SERVER_TOKENS=off`. the proxy
 reads it from the container that announces a host and writes `server_tokens off;` into that host's
