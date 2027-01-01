@@ -150,6 +150,48 @@ describe('the page', () => {
     ).toBeInTheDocument();
   });
 
+  test('no time-lapse yet: no tabs, just the readings', async () => {
+    await show(THREE);
+    expect(screen.queryByRole('tab')).toBeNull();
+  });
+
+  test('two tabs: the readings first, the "live stream" on a click', async () => {
+    jest
+      .spyOn(window.HTMLMediaElement.prototype, 'play')
+      .mockImplementation(() => Promise.resolve());
+    const times = ['26.1231.1905', '26.1231.1935'];
+    global.fetch = jest.fn((url) =>
+      Promise.resolve({
+        ok: true,
+        text: () => Promise.resolve(THREE),
+        json: () =>
+          url === READINGS_URL
+            ? Promise.reject(new Error('not JSON'))
+            : Promise.resolve({ fps: 12, hold: 2, times }),
+      }),
+    );
+    const { container } = render(<Oaks />);
+    const tab = (name) => screen.findByRole('tab', { name });
+    const readings = await tab('Soil Moisture Readings');
+    const stream = await tab('"Live Stream"');
+    expect(readings).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByText('every oak')).toBeInTheDocument();
+    expect(container.querySelector('video')).toBeNull();
+
+    fireEvent.click(box('pot-2'));
+    fireEvent.click(stream);
+    expect(stream).toHaveAttribute('aria-selected', 'true');
+    expect(container.querySelector('video')).toBeInTheDocument();
+    expect(screen.queryByText('every oak')).toBeNull();
+
+    // Back by the arrow key, and the boxes are as they were left.
+    fireEvent.keyDown(stream, { key: 'ArrowLeft' });
+    expect(readings).toHaveFocus();
+    expect(box('pot-2')).not.toBeChecked();
+    expect(box('Dolly (1)')).toBeChecked();
+    jest.restoreAllMocks();
+  });
+
   test('says so when the readings cannot be loaded', async () => {
     global.fetch = jest.fn(() => Promise.resolve({ ok: false, status: 404 }));
     render(<Oaks />);

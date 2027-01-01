@@ -8,6 +8,8 @@ import {
   sensorWord,
   stamp,
 } from './readings';
+import { Tabs } from './Tabs';
+import { Timelapse, useTimelapse } from './Timelapse';
 
 import './styles.css';
 
@@ -20,6 +22,11 @@ const RANGES = [
   { hours: 24, label: '24 h' },
   { hours: 72, label: '3 days' },
   { hours: 216, label: '9 days' },
+];
+const TABS = [
+  { id: 'readings', label: 'Soil Moisture Readings' },
+  // In quotes because it is really a time-lapse.
+  { id: 'stream', label: '"Live Stream"' },
 ];
 const W = 600;
 const H = 260;
@@ -154,6 +161,8 @@ export const Oaks = () => {
   // The time of the last load: the chart's right edge. Kept in state, not
   // read while drawing, so a redraw never moves the chart by itself.
   const [now, setNow] = useState(0);
+  const [tab, setTab] = useState('readings');
+  const pictures = useTimelapse();
 
   useEffect(() => {
     let live = true;
@@ -203,22 +212,8 @@ export const Oaks = () => {
   if (checked.length === all.length) heading = 'all the oaks';
   if (cur) heading = oakName(cur);
 
-  return (
-    <div className="oaks">
-      <h1 className="oaks__title">the oaks</h1>
-      <p className="oaks__aka">
-        (<span className="oaks__ark">lipu kasi</span>{' '}
-        <span className="oaks__sp" lang="tok" aria-hidden="true">
-          {LIPU_KASI}
-        </span>
-        )
-      </p>
-      <p className="oaks__sub">
-        Coast live oak seedlings I grew from acorns, and the soil moisture in
-        each pot, read every 10 minutes by a Raspberry Pi beside them. Built
-        with Claude.
-      </p>
-
+  const readings = (
+    <>
       {error && (
         <p className="oaks__error">
           The readings aren&apos;t available right now. They come from the Pi
@@ -316,6 +311,45 @@ export const Oaks = () => {
           </table>
           <p className="oaks__hint">Check the oaks you want on the chart.</p>
         </>
+      )}
+    </>
+  );
+
+  return (
+    <div className="oaks">
+      <h1 className="oaks__title">the oaks</h1>
+      <p className="oaks__aka">
+        (<span className="oaks__ark">lipu kasi</span>{' '}
+        <span className="oaks__sp" lang="tok" aria-hidden="true">
+          {LIPU_KASI}
+        </span>
+        )
+      </p>
+      <p className="oaks__sub">
+        Coast live oak seedlings I grew from acorns, and the soil moisture in
+        each pot, read every 10 minutes by a Raspberry Pi beside them. Built
+        with Claude.
+      </p>
+
+      {/* No tabs until there is a time-lapse: the page is just the readings. */}
+      {pictures ? (
+        <>
+          <Tabs
+            tabs={TABS}
+            current={tab}
+            onChange={setTab}
+            label="what to see of the oaks"
+          />
+          <div
+            role="tabpanel"
+            id={`panel-${tab}`}
+            aria-labelledby={`tab-${tab}`}
+          >
+            {tab === 'stream' ? <Timelapse list={pictures} /> : readings}
+          </div>
+        </>
+      ) : (
+        readings
       )}
     </div>
   );
