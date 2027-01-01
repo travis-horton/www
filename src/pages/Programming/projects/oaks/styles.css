@@ -123,17 +123,6 @@
   border-bottom-color: var(--main-accent-color);
 }
 
-/* Side by side on a phone too. */
-@media (max-width: 480px) {
-  .oaks__tabs {
-    column-gap: 14px;
-  }
-
-  .oaks__tabs button {
-    font-size: 14px;
-  }
-}
-
 /* The time-lapse: a tall picture, kept narrow enough that it and the bar under
    it fit on the screen together. */
 .oaks__player {
@@ -328,8 +317,33 @@
   cursor: pointer;
 }
 
+/* A long name wraps by itself; the button stays beside it. */
+.oaks__name {
+  display: flex;
+  align-items: center;
+}
+
+/* Beside each name: chart only this one. */
+.oaks__only {
+  font: inherit;
+  font-size: 13px;
+  border: none;
+  background: none;
+  color: var(--oaks-mute);
+  padding: 4px 8px;
+  margin-left: 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oaks__only:hover {
+  color: var(--main-accent-color);
+}
+
 /* The key: each pot's line colour, shown even while its box is unchecked. */
 .oaks__swatch {
+  flex: none;
   width: 14px;
   height: 3px;
 }
@@ -349,4 +363,20 @@
 
 .oaks__light--bad {
   background: var(--oaks-bad);
+}
+
+/* On a phone: the tabs side by side, and the "only" buttons in a line. */
+@media (max-width: 480px) {
+  .oaks__tabs {
+    column-gap: 14px;
+  }
+
+  .oaks__tabs button {
+    font-size: 14px;
+  }
+
+  .oaks__only {
+    margin-left: auto;
+    padding: 4px 6px;
+  }
 }
