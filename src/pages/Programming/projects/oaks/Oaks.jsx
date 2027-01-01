@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 
-import { ago, latestByPot, parseReadings, sensorWord, stamp } from './readings';
+import {
+  ago,
+  latestByPot,
+  oakName,
+  parseReadings,
+  sensorWord,
+  stamp,
+} from './readings';
+import { Tabs } from './Tabs';
+import { Timelapse, useTimelapse } from './Timelapse';
 
 import './styles.css';
 
@@ -13,6 +22,11 @@ const RANGES = [
   { hours: 24, label: '24 h' },
   { hours: 72, label: '3 days' },
   { hours: 216, label: '9 days' },
+];
+const TABS = [
+  { id: 'readings', label: 'Soil Moisture Readings' },
+  // In quotes because it is really a time-lapse.
+  { id: 'stream', label: '"Live Stream"' },
 ];
 const W = 600;
 const H = 260;
@@ -35,7 +49,7 @@ const COLORS = [
 // sitelen pona: lipu, kasi (the same codepoints as /learn's word list).
 const LIPU_KASI = '\u{F192A} \u{F1917}';
 
-// lines: [{ pot, color, points }], one per checked pot.
+// lines: [{ pot, name, color, points }], one per checked pot.
 const Chart = ({ lines, hours, now }) => {
   const [hover, setHover] = useState(null);
   const since = now - hours * 3600e3;
@@ -46,7 +60,7 @@ const Chart = ({ lines, hours, now }) => {
     return (
       <p className="oaks__empty">
         {lines.length === 0
-          ? 'check a pot below to chart it'
+          ? 'check an oak below to chart it'
           : 'not enough readings in this range yet'}
       </p>
     );
@@ -59,7 +73,7 @@ const Chart = ({ lines, hours, now }) => {
     const fx = ((e.clientX - r.left) / r.width) * W;
     const fy = e.clientY - r.top;
     const near = drawn.map((l) => ({
-      pot: l.pot,
+      name: l.name,
       color: l.color,
       p: l.points.reduce((a, b) =>
         Math.abs(xOf(b.t) - fx) < Math.abs(xOf(a.t) - fx) ? b : a,
@@ -85,7 +99,7 @@ const Chart = ({ lines, hours, now }) => {
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="none"
         role="img"
-        aria-label={`moisture over the last ${hours} hours: ${drawn.map((l) => l.pot).join(', ')}`}
+        aria-label={`moisture over the last ${hours} hours: ${drawn.map((l) => l.name).join(', ')}`}
       >
         {[0, 25, 50, 75, 100].map((v) => (
           <g key={v}>
@@ -128,7 +142,7 @@ const Chart = ({ lines, hours, now }) => {
           />
           <div className="oaks__tip" style={{ left: tipLeft }}>
             <b style={{ color: hover.color }}>
-              {hover.pot} {hover.p.pct.toFixed(1)}%
+              {hover.name} {hover.p.pct.toFixed(1)}%
             </b>{' '}
             · {stamp(hover.p.t)}
           </div>
@@ -147,6 +161,8 @@ export const Oaks = () => {
   // The time of the last load: the chart's right edge. Kept in state, not
   // read while drawing, so a redraw never moves the chart by itself.
   const [now, setNow] = useState(0);
+  const [tab, setTab] = useState('readings');
+  const pictures = useTimelapse();
 
   useEffect(() => {
     let live = true;
@@ -187,30 +203,17 @@ export const Oaks = () => {
   const since = now - hours * 3600e3;
   const lines = checked.map((p) => ({
     pot: p,
+    name: oakName(latest.find((r) => r.pot === p)),
     color: colorOf(p),
     points: rows.filter((r) => r.pot === p && r.pct !== null && r.t >= since),
   }));
   const newest = latest.reduce((a, r) => (!a || r.t > a.t ? r : a), null);
-  let heading = `${checked.length} pots`;
-  if (checked.length === all.length) heading = 'all the pots';
-  if (cur) heading = cur.label ? `${cur.pot} · ${cur.label}` : cur.pot;
+  let heading = `${checked.length} oaks`;
+  if (checked.length === all.length) heading = 'all the oaks';
+  if (cur) heading = oakName(cur);
 
-  return (
-    <div className="oaks">
-      <h1 className="oaks__title">the oaks</h1>
-      <p className="oaks__aka">
-        (<span className="oaks__ark">lipu kasi</span>{' '}
-        <span className="oaks__sp" lang="tok" aria-hidden="true">
-          {LIPU_KASI}
-        </span>
-        )
-      </p>
-      <p className="oaks__sub">
-        Coast live oak seedlings I grew from acorns, and the soil moisture in
-        each pot, read every 10 minutes by a Raspberry Pi beside them. Built
-        with Claude.
-      </p>
-
+  const readings = (
+    <>
       {error && (
         <p className="oaks__error">
           The readings aren&apos;t available right now. They come from the Pi
@@ -254,7 +257,7 @@ export const Oaks = () => {
           </p>
 
           <div className="oaks__row">
-            <h2>every pot</h2>
+            <h2>every oak</h2>
             <div className="oaks__seg">
               <button type="button" onClick={() => setPicked(all)}>
                 check all
@@ -267,8 +270,7 @@ export const Oaks = () => {
           <table className="oaks__table">
             <thead>
               <tr>
-                <th>pot</th>
-                <th>soil mix</th>
+                <th>oak (pot)</th>
                 <th>sensor</th>
                 <th className="oaks__num">moisture</th>
               </tr>
@@ -280,21 +282,33 @@ export const Oaks = () => {
                   className={r.status === 'ok' ? '' : 'oaks__dim'}
                 >
                   <td>
-                    <label className="oaks__pick">
-                      <input
-                        type="checkbox"
-                        checked={checked.includes(r.pot)}
-                        onChange={() => toggle(r.pot)}
-                        style={{ accentColor: colorOf(r.pot) }}
-                      />
-                      <span
-                        className="oaks__swatch"
-                        style={{ background: colorOf(r.pot) }}
-                      />
-                      {r.pot}
-                    </label>
+                    <div className="oaks__name">
+                      <label className="oaks__pick">
+                        <input
+                          type="checkbox"
+                          checked={checked.includes(r.pot)}
+                          onChange={() => toggle(r.pot)}
+                          style={{ accentColor: colorOf(r.pot) }}
+                        />
+                        <span
+                          className="oaks__swatch"
+                          style={{ background: colorOf(r.pot) }}
+                        />
+                        {oakName(r)}
+                      </label>
+                      {/* One click to this oak alone, and one back to them all. */}
+                      <button
+                        type="button"
+                        className="oaks__only"
+                        aria-label={
+                          cur === r ? 'all the oaks' : `only ${oakName(r)}`
+                        }
+                        onClick={() => setPicked(cur === r ? all : [r.pot])}
+                      >
+                        {cur === r ? 'all' : 'only'}
+                      </button>
+                    </div>
                   </td>
-                  <td>{r.label || '—'}</td>
                   <td>
                     <span
                       className={`oaks__light ${r.status === 'ok' ? 'oaks__light--ok' : 'oaks__light--bad'}`}
@@ -308,8 +322,47 @@ export const Oaks = () => {
               ))}
             </tbody>
           </table>
-          <p className="oaks__hint">Check the pots you want on the chart.</p>
+          <p className="oaks__hint">Check the oaks you want on the chart.</p>
         </>
+      )}
+    </>
+  );
+
+  return (
+    <div className="oaks">
+      <h1 className="oaks__title">the oaks</h1>
+      <p className="oaks__aka">
+        (<span className="oaks__ark">lipu kasi</span>{' '}
+        <span className="oaks__sp" lang="tok" aria-hidden="true">
+          {LIPU_KASI}
+        </span>
+        )
+      </p>
+      <p className="oaks__sub">
+        Coast live oak seedlings I grew from acorns, and the soil moisture in
+        each pot, read every 10 minutes by a Raspberry Pi beside them. Built
+        with Claude.
+      </p>
+
+      {/* No tabs until there is a time-lapse: the page is just the readings. */}
+      {pictures ? (
+        <>
+          <Tabs
+            tabs={TABS}
+            current={tab}
+            onChange={setTab}
+            label="what to see of the oaks"
+          />
+          <div
+            role="tabpanel"
+            id={`panel-${tab}`}
+            aria-labelledby={`tab-${tab}`}
+          >
+            {tab === 'stream' ? <Timelapse list={pictures} /> : readings}
+          </div>
+        </>
+      ) : (
+        readings
       )}
     </div>
   );

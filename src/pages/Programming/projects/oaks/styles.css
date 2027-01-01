@@ -98,6 +98,109 @@
   border-bottom-color: var(--main-accent-color);
 }
 
+/* The two tabs, in the manner of the site's own menu. */
+.oaks__tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 24px 0 18px 0;
+}
+
+.oaks__tabs button {
+  font: inherit;
+  text-transform: uppercase;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--oaks-mute);
+  padding: 8px 2px 4px 2px;
+  cursor: pointer;
+}
+
+.oaks__tabs button[aria-selected='true'] {
+  color: black;
+  border-bottom-color: var(--main-accent-color);
+}
+
+/* The time-lapse: a tall picture, kept narrow enough that it and the bar under
+   it fit on the screen together. */
+.oaks__player {
+  max-width: calc(72vh * 1080 / 1210);
+  margin: 0 auto;
+}
+
+/* The box keeps its shape while the video loads. */
+.oaks__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--light-grey);
+}
+
+.oaks__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.oaks__play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: black;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oaks__play:disabled,
+.oaks__bar:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.oaks__play:enabled:hover {
+  color: var(--main-accent-color);
+}
+
+.oaks__bars {
+  box-sizing: border-box;
+  width: 13px;
+  height: 16px;
+  border: solid currentColor;
+  border-width: 0 4px;
+}
+
+.oaks__triangle {
+  border: solid transparent;
+  border-width: 9px 0 9px 15px;
+  border-left-color: currentColor;
+}
+
+/* Tall enough for a thumb, though the line drawn is thin. */
+.oaks__bar {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--main-accent-color);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.oaks__when {
+  text-align: center;
+  color: var(--oaks-mute);
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 28px 0;
+}
+
 /* The chart: an SVG stretched to the column, with the hover marks drawn on
    top as plain boxes so the dot stays round however the SVG is stretched. */
 .oaks__chart {
@@ -214,8 +317,33 @@
   cursor: pointer;
 }
 
+/* A long name wraps by itself; the button stays beside it. */
+.oaks__name {
+  display: flex;
+  align-items: center;
+}
+
+/* Beside each name: chart only this one. */
+.oaks__only {
+  font: inherit;
+  font-size: 13px;
+  border: none;
+  background: none;
+  color: var(--oaks-mute);
+  padding: 4px 8px;
+  margin-left: 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oaks__only:hover {
+  color: var(--main-accent-color);
+}
+
 /* The key: each pot's line colour, shown even while its box is unchecked. */
 .oaks__swatch {
+  flex: none;
   width: 14px;
   height: 3px;
 }
@@ -235,4 +363,20 @@
 
 .oaks__light--bad {
   background: var(--oaks-bad);
+}
+
+/* On a phone: the tabs side by side, and the "only" buttons in a line. */
+@media (max-width: 480px) {
+  .oaks__tabs {
+    column-gap: 14px;
+  }
+
+  .oaks__tabs button {
+    font-size: 14px;
+  }
+
+  .oaks__only {
+    margin-left: auto;
+    padding: 4px 6px;
+  }
 }
