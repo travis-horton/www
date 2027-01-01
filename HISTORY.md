@@ -12,6 +12,17 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## December 2026
 
+**www #230: see one oak at a time · the oaks get a "live stream" · the oaks go by their names** · [PR #230](https://github.com/travis-horton/www/pull/230) · merged 26.1231.2109 · v3.38.0
+- **[see one oak at a time](https://github.com/travis-horton/www/pull/231)** · merged 26.1231.2109
+  New: in the oaks page's list, each name has an "only" button. Click it to chart that oak by itself, with its name and moisture shown large. The button then says "all", which brings every oak back. You can also go straight from one oak to another.
+  Try it: open https://www.travish.com/programming/oaks and click "only" beside an oak
+- **[the oaks get a "live stream"](https://github.com/travis-horton/www/pull/229)** · merged 26.1231.2109
+  New: the oaks page has two tabs, "Soil Moisture Readings" and "Live Stream". The second one plays a short, silent time-lapse of the oaks in a loop, resting for two seconds on the first and the last picture. You can pause it, or drag the bar to any picture and see when it was taken. Until the first time-lapse arrives, the page shows only the readings, with no tabs.
+  Try it: open https://www.travish.com/programming/oaks and click "Live Stream"
+- **[the oaks go by their names](https://github.com/travis-horton/www/pull/228)** · merged 26.1231.2109
+  New: on the oaks page, each tree is listed by its name with its pot's number, such as "Dolly (7)", in the table, on the chart, and in the label that follows your pointer along a line. A tree without a name still shows as "pot-7". The names took the place of the soil mix column, which was always empty.
+  Try it: open https://www.travish.com/programming/oaks
+
 **www #227: build(deps-dev): bump the npm-minor-and-patch group with 3 updates · word when the chat has a new version + 4 more** · [PR #227](https://github.com/travis-horton/www/pull/227) · merged 26.1227.2043 · v3.37.0
 - **[build(deps-dev): bump the npm-minor-and-patch group with 3 updates](https://github.com/travis-horton/www/pull/225)** · merged 26.1227.2043
   Behind the scenes: an automatic dependency update — "build(deps-dev): bump the npm-minor-and-patch group with 3 updates".
