@@ -55,6 +55,11 @@ export const latestByPot = (rows) => {
     .map((p) => latest[p]);
 };
 
+// An oak goes by its name with its pot's number, "Dolly (7)". One with no name
+// in the rig's settings keeps the rig's own word, "pot-7".
+export const oakName = ({ pot, label }) =>
+  label ? `${label} (${pot.replace(/^pot-/, '')})` : pot;
+
 // Travis's date style, as in the footer: YY.MMDD.HHMM.
 const p2 = (n) => String(n).padStart(2, '0');
 export const stamp = (d) =>

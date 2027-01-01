@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 
 import { Oaks, READINGS_URL } from './Oaks';
-import { latestByPot, parseReadings, stamp, ago } from './readings';
+import { latestByPot, oakName, parseReadings, stamp, ago } from './readings';
 
 // A tail of the rig's readings.csv: the first line is cut part-way through,
 // as the served tail usually is, and a label holds a quoted comma.
@@ -49,6 +49,14 @@ describe('readings.csv', () => {
     ]);
   });
 
+  test('an oak is its name and pot number; with no name, the pot', () => {
+    expect(oakName({ pot: 'pot-7', label: 'Dolly' })).toBe('Dolly (7)');
+    expect(oakName({ pot: 'pot-12', label: 'Oby Wan Kenobi' })).toBe(
+      'Oby Wan Kenobi (12)',
+    );
+    expect(oakName({ pot: 'pot-2', label: '' })).toBe('pot-2');
+  });
+
   test('times are written YY.MMDD.HHMM', () => {
     expect(stamp(new Date(2026, 11, 16, 17, 41))).toBe('26.1216.1741');
     expect(
@@ -67,10 +75,10 @@ describe('the page', () => {
 
   const THREE = [
     'pot-9,,,,fault',
-    `${iso(30)},pot-1,"peat, perlite",15402,42.3,ok`,
+    `${iso(30)},pot-1,Dolly,15402,42.3,ok`,
     `${iso(30)},pot-2,,12000,61.0,ok`,
     `${iso(30)},pot-3,,,,fault`,
-    `${iso(10)},pot-1,"peat, perlite",15383,38.5,ok`,
+    `${iso(10)},pot-1,Dolly,15383,38.5,ok`,
     `${iso(10)},pot-2,,12100,60.2,ok`,
     `${iso(10)},pot-3,,,,fault`,
     '',
@@ -81,7 +89,7 @@ describe('the page', () => {
     );
     const { container } = render(<Oaks />);
     await waitFor(() =>
-      expect(screen.getByText('every pot')).toBeInTheDocument(),
+      expect(screen.getByText('every oak')).toBeInTheDocument(),
     );
     return container;
   };
@@ -97,7 +105,9 @@ describe('the page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'the oaks' }),
     ).toBeInTheDocument();
-    ['pot-1', 'pot-2', 'pot-3'].forEach((p) => expect(box(p)).toBeChecked());
+    ['Dolly (1)', 'pot-2', 'pot-3'].forEach((p) =>
+      expect(box(p)).toBeChecked(),
+    );
     // pot-3 has no readings, so it gets no line.
     const strokes = chartLines(c).map((l) => l.style.stroke);
     expect(strokes).toHaveLength(2);
@@ -108,10 +118,10 @@ describe('the page', () => {
   test('unchecking a pot takes only its line away', async () => {
     const c = await show(THREE);
     const second = chartLines(c)[1].style.stroke;
-    fireEvent.click(box('pot-1'));
-    expect(box('pot-1')).not.toBeChecked();
+    fireEvent.click(box('Dolly (1)'));
+    expect(box('Dolly (1)')).not.toBeChecked();
     expect(chartLines(c).map((l) => l.style.stroke)).toEqual([second]);
-    fireEvent.click(box('pot-1'));
+    fireEvent.click(box('Dolly (1)'));
     expect(chartLines(c)).toHaveLength(2);
   });
 
@@ -120,11 +130,11 @@ describe('the page', () => {
     expect(c.querySelector('.oaks__big')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'clear' }));
     expect(
-      screen.getByText('check a pot below to chart it'),
+      screen.getByText('check an oak below to chart it'),
     ).toBeInTheDocument();
-    fireEvent.click(box('pot-1'));
+    fireEvent.click(box('Dolly (1)'));
     expect(
-      screen.getByRole('heading', { level: 2, name: 'pot-1 · peat, perlite' }),
+      screen.getByRole('heading', { level: 2, name: 'Dolly (1)' }),
     ).toBeInTheDocument();
     expect(c.querySelector('.oaks__big')).toHaveTextContent('38.5%');
     fireEvent.click(screen.getByRole('button', { name: 'check all' }));
