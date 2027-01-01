@@ -282,19 +282,32 @@ export const Oaks = () => {
                   className={r.status === 'ok' ? '' : 'oaks__dim'}
                 >
                   <td>
-                    <label className="oaks__pick">
-                      <input
-                        type="checkbox"
-                        checked={checked.includes(r.pot)}
-                        onChange={() => toggle(r.pot)}
-                        style={{ accentColor: colorOf(r.pot) }}
-                      />
-                      <span
-                        className="oaks__swatch"
-                        style={{ background: colorOf(r.pot) }}
-                      />
-                      {oakName(r)}
-                    </label>
+                    <div className="oaks__name">
+                      <label className="oaks__pick">
+                        <input
+                          type="checkbox"
+                          checked={checked.includes(r.pot)}
+                          onChange={() => toggle(r.pot)}
+                          style={{ accentColor: colorOf(r.pot) }}
+                        />
+                        <span
+                          className="oaks__swatch"
+                          style={{ background: colorOf(r.pot) }}
+                        />
+                        {oakName(r)}
+                      </label>
+                      {/* One click to this oak alone, and one back to them all. */}
+                      <button
+                        type="button"
+                        className="oaks__only"
+                        aria-label={
+                          cur === r ? 'all the oaks' : `only ${oakName(r)}`
+                        }
+                        onClick={() => setPicked(cur === r ? all : [r.pot])}
+                      >
+                        {cur === r ? 'all' : 'only'}
+                      </button>
+                    </div>
                   </td>
                   <td>
                     <span

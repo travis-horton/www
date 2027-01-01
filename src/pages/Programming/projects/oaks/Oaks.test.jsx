@@ -141,6 +141,24 @@ describe('the page', () => {
     expect(chartLines(c)).toHaveLength(2);
   });
 
+  test('"only" charts one oak alone, and "all" brings the rest back', async () => {
+    const c = await show(THREE);
+    const button = (name) => screen.getByRole('button', { name });
+    fireEvent.click(button('only Dolly (1)'));
+    expect(box('Dolly (1)')).toBeChecked();
+    expect(box('pot-2')).not.toBeChecked();
+    expect(chartLines(c)).toHaveLength(1);
+    expect(c.querySelector('.oaks__big')).toHaveTextContent('38.5%');
+    // Straight to another one, without going back first.
+    fireEvent.click(button('only pot-2'));
+    expect(box('Dolly (1)')).not.toBeChecked();
+    expect(box('pot-2')).toBeChecked();
+    fireEvent.click(button('all the oaks'));
+    ['Dolly (1)', 'pot-2', 'pot-3'].forEach((p) =>
+      expect(box(p)).toBeChecked(),
+    );
+  });
+
   test('a checked pot with no readings says so', async () => {
     await show(CSV);
     fireEvent.click(screen.getByRole('button', { name: 'clear' }));
