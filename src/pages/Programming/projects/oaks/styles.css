@@ -134,7 +134,14 @@
   }
 }
 
-/* The time-lapse. The box keeps its shape while the video loads. */
+/* The time-lapse: a tall picture, kept narrow enough that it and the bar under
+   it fit on the screen together. */
+.oaks__player {
+  max-width: calc(72vh * 1080 / 1210);
+  margin: 0 auto;
+}
+
+/* The box keeps its shape while the video loads. */
 .oaks__video {
   display: block;
   width: 100%;

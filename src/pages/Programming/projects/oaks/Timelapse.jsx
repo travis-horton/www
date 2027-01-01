@@ -67,13 +67,13 @@ const Player = ({ list }) => {
     );
   }
   return (
-    <>
+    <div className="oaks__player">
       <video
         ref={video}
         className="oaks__video"
         src={videoUrl(list)}
-        width="1200"
-        height="900"
+        width="1080"
+        height="1210"
         aria-label="time-lapse of the oaks in their pots, from above"
         muted
         loop
@@ -115,7 +115,7 @@ const Player = ({ list }) => {
         />
       </div>
       <p className="oaks__when">{list.times[at]}</p>
-    </>
+    </div>
   );
 };
 
