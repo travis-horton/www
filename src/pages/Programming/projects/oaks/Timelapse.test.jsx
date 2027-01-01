@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-import { Timelapse } from './Timelapse';
+import { Timelapse, useTimelapse } from './Timelapse';
 import { checkList, pictureAt, secondsOf, TIMELAPSE_URL } from './pictures';
 
 const LIST = {
@@ -38,6 +38,12 @@ describe('the picture times', () => {
   });
 });
 
+// As the page does it: nothing until there is a list.
+const Section = () => {
+  const list = useTimelapse();
+  return list && <Timelapse list={list} />;
+};
+
 describe('the section', () => {
   // jsdom has no video player: these stand in for play and pause.
   beforeEach(() => {
@@ -65,7 +71,7 @@ describe('the section', () => {
     );
     let view;
     await act(async () => {
-      view = render(<Timelapse />);
+      view = render(<Section />);
     });
     const video = view.container.querySelector('video');
     if (video) fireEvent.loadedMetadata(video);

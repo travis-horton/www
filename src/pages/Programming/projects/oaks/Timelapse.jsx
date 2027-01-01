@@ -118,8 +118,8 @@ const Player = ({ list }) => {
   );
 };
 
-// Shows nothing at all until there is a time-lapse to show.
-export const Timelapse = () => {
+// The list of pictures the time-lapse is made of; null until there is one.
+export const useTimelapse = () => {
   const [list, setList] = useState(null);
 
   useEffect(() => {
@@ -135,13 +135,13 @@ export const Timelapse = () => {
     };
   }, []);
 
-  if (!list) return null;
+  return list;
+};
+
+export const Timelapse = ({ list }) => {
   const { times } = list;
   return (
-    <section>
-      <div className="oaks__row">
-        <h2>live stream</h2>
-      </div>
+    <>
       <p className="oaks__hint">
         {times.length > 1
           ? 'Well, a time-lapse: the camera takes a picture every half hour in the daytime, and this plays them in a loop.'
@@ -149,6 +149,6 @@ export const Timelapse = () => {
         {times.length > 1 && `Newest picture: ${times[times.length - 1]}.`}
       </p>
       <Player key={times[times.length - 1]} list={list} />
-    </section>
+    </>
   );
 };

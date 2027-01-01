@@ -98,6 +98,42 @@
   border-bottom-color: var(--main-accent-color);
 }
 
+/* The two tabs, in the manner of the site's own menu. */
+.oaks__tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 24px 0 18px 0;
+}
+
+.oaks__tabs button {
+  font: inherit;
+  text-transform: uppercase;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--oaks-mute);
+  padding: 8px 2px 4px 2px;
+  cursor: pointer;
+}
+
+.oaks__tabs button[aria-selected='true'] {
+  color: black;
+  border-bottom-color: var(--main-accent-color);
+}
+
+/* Side by side on a phone too. */
+@media (max-width: 480px) {
+  .oaks__tabs {
+    column-gap: 14px;
+  }
+
+  .oaks__tabs button {
+    font-size: 14px;
+  }
+}
+
 /* The time-lapse. The box keeps its shape while the video loads. */
 .oaks__video {
   display: block;
