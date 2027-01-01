@@ -98,6 +98,72 @@
   border-bottom-color: var(--main-accent-color);
 }
 
+/* The time-lapse. The box keeps its shape while the video loads. */
+.oaks__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--light-grey);
+}
+
+.oaks__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.oaks__play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: black;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oaks__play:hover {
+  color: var(--main-accent-color);
+}
+
+.oaks__bars {
+  box-sizing: border-box;
+  width: 13px;
+  height: 16px;
+  border: solid currentColor;
+  border-width: 0 4px;
+}
+
+.oaks__triangle {
+  border: solid transparent;
+  border-width: 9px 0 9px 15px;
+  border-left-color: currentColor;
+}
+
+/* Tall enough for a thumb, though the line drawn is thin. */
+.oaks__bar {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--main-accent-color);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.oaks__when {
+  text-align: center;
+  color: var(--oaks-mute);
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 28px 0;
+}
+
 /* The chart: an SVG stretched to the column, with the hover marks drawn on
    top as plain boxes so the dot stays round however the SVG is stretched. */
 .oaks__chart {

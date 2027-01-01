@@ -42,6 +42,8 @@ const LOCATIONS = [
   '= /chat',
   '^~ /chat/',
   '= /oaks/readings.csv',
+  '= /oaks/timelapse.json',
+  '= /oaks/timelapse.mp4',
   `~ ${BUILT}`,
   '= /v',
   '/',
@@ -60,6 +62,9 @@ const CACHE_CONTROL = {
   '^~ /chat/': null,
   // The oaks' readings (26.1216): replaced every 10 minutes by the Pi.
   '= /oaks/readings.csv': ['no-store', 'always'],
+  // Their time-lapse (26.1231): replaced after each picture.
+  '= /oaks/timelapse.json': ['no-store', 'always'],
+  '= /oaks/timelapse.mp4': ['no-cache', 'always'],
   [`~ ${BUILT}`]: [IMMUTABLE],
   // The visit beacon (26.1213): an empty 204, never worth keeping.
   '= /v': ['no-store', 'always'],
@@ -409,12 +414,10 @@ describe('nginx.conf', () => {
           args(directive).join(' ') === '$http_upgrade $connection_upgrade',
       );
       expect(maps).toHaveLength(1);
-      expect(maps[0].block.map((line) => [name(line), ...args(line)])).toEqual(
-        [
-          ['default', 'upgrade'],
-          ['', 'close'],
-        ],
-      );
+      expect(maps[0].block.map((line) => [name(line), ...args(line)])).toEqual([
+        ['default', 'upgrade'],
+        ['', 'close'],
+      ]);
     });
   });
 

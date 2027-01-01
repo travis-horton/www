@@ -8,6 +8,7 @@ import {
   sensorWord,
   stamp,
 } from './readings';
+import { Timelapse } from './Timelapse';
 
 import './styles.css';
 
@@ -218,6 +219,8 @@ export const Oaks = () => {
         each pot, read every 10 minutes by a Raspberry Pi beside them. Built
         with Claude.
       </p>
+
+      <Timelapse />
 
       {error && (
         <p className="oaks__error">
