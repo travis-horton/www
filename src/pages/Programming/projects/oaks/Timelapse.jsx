@@ -84,35 +84,36 @@ const Player = ({ list }) => {
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
       />
-      {last > 0 && (
-        <div className="oaks__controls">
-          <button
-            type="button"
-            className="oaks__play"
-            aria-label={playing ? 'pause' : 'play'}
-            onClick={() => (playing ? video.current.pause() : play())}
-          >
-            <span
-              className={playing ? 'oaks__bars' : 'oaks__triangle'}
-              aria-hidden="true"
-            />
-          </button>
-          <input
-            type="range"
-            className="oaks__bar"
-            aria-label="picture"
-            aria-valuetext={list.times[at]}
-            min="0"
-            max={last}
-            value={at}
-            onPointerDown={grab}
-            onChange={(e) => {
-              video.current.pause();
-              show(Number(e.target.value));
-            }}
+      {/* With one picture there is nothing to play yet: shown, but off. */}
+      <div className="oaks__controls">
+        <button
+          type="button"
+          className="oaks__play"
+          disabled={last === 0}
+          aria-label={playing ? 'pause' : 'play'}
+          onClick={() => (playing ? video.current.pause() : play())}
+        >
+          <span
+            className={playing ? 'oaks__bars' : 'oaks__triangle'}
+            aria-hidden="true"
           />
-        </div>
-      )}
+        </button>
+        <input
+          type="range"
+          className="oaks__bar"
+          disabled={last === 0}
+          aria-label="picture"
+          aria-valuetext={list.times[at]}
+          min="0"
+          max={last}
+          value={at}
+          onPointerDown={grab}
+          onChange={(e) => {
+            video.current.pause();
+            show(Number(e.target.value));
+          }}
+        />
+      </div>
       <p className="oaks__when">{list.times[at]}</p>
     </>
   );

@@ -139,7 +139,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
   background: var(--light-grey);
 }
 
@@ -164,7 +163,13 @@
   justify-content: center;
 }
 
-.oaks__play:hover {
+.oaks__play:disabled,
+.oaks__bar:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.oaks__play:enabled:hover {
   color: var(--main-accent-color);
 }
 

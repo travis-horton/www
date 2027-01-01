@@ -133,13 +133,13 @@ describe('the section', () => {
     expect(button('play')).toBeInTheDocument();
   });
 
-  test('one picture: the picture and its time, no controls', async () => {
+  test('one picture: the picture and its time, the controls off', async () => {
     const { video } = await show({ ...LIST, times: ['26.1231.1905'] });
     expect(video.play).not.toHaveBeenCalled();
     expect(screen.getByText('26.1231.1905')).toBeInTheDocument();
     expect(screen.getByText(/its first picture/)).toBeInTheDocument();
-    expect(screen.queryByRole('slider')).toBeNull();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(bar()).toBeDisabled();
+    expect(button('play')).toBeDisabled();
   });
 
   test('with reduced motion it waits on the newest picture', async () => {
