@@ -262,8 +262,10 @@ const Two = () => (
     <p>
       A leading pair of exactly one is spoken bare, the way you say &quot;a
       hundred&quot; rather than &quot;one hundred&quot;: <code>100</code> is
-      just <em>nif</em>. And <code>1000</code> is <em>six nif</em>, because its
-      top pair is <code>10</code>, which is six.
+      just <em>nif</em>. Saying the one is right too: <em>one nif</em> and{' '}
+      <em>nif</em>, and further up <em>one unexian</em> and <em>unexian</em>,
+      are all good answers. And <code>1000</code> is <em>six nif</em>, because
+      its top pair is <code>10</code>, which is six.
     </p>
     <p>
       Above four digits the same idea repeats one level up: <code>10000</code>{' '}

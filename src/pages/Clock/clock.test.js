@@ -203,7 +203,7 @@ describe('digit naming', () => {
   });
 
   test('a leading one-nif minute is spoken bare, per the /learn module', () => {
-    // 00:01:05₆ — same open question as blockName in Learn/seximal.js.
+    // 00:01:05₆ — "one nif five" is right too; Learn/seximal.js picks this one.
     expect(spokenTime(joinTicks({ hour: 0, minute: 1, second: 5 }))).toBe(
       'nif five',
     );

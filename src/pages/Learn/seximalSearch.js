@@ -29,6 +29,7 @@ import {
   LEVELS,
   NIF,
   blockName,
+  bareOnes,
   fromDigits,
   normalizeName,
   pairName,
@@ -209,9 +210,8 @@ const topicHits = (raw) => {
  * above that, "<block> unexian, <block>" is split on "unexian". Single words
  * are the named-number table's job, so this only answers multi-word names.
  *
- * "one nif" is accepted as well as the canonical bare "nif": seximal.js
- * blockName() flags the bare leading one as an open question in the spec,
- * and a search box should not reject the form the spec has not ruled out.
+ * "one nif" and "nif", "one unexian" and "unexian" are both right (seximal.js,
+ * bareOnes), so the optional "one" is dropped before the lookup.
  */
 const BLOCK_VALUES = (() => {
   const table = Object.create(null);
@@ -221,18 +221,16 @@ const BLOCK_VALUES = (() => {
 
 const blockValue = (text) => {
   const s = text.trim();
-  if (s in BLOCK_VALUES) return BLOCK_VALUES[s];
-  const bare = s.replace(/^one nif\b/, 'nif');
-  return bare in BLOCK_VALUES ? BLOCK_VALUES[bare] : null;
+  return s in BLOCK_VALUES ? BLOCK_VALUES[s] : null;
 };
 
 const parseSpokenName = (raw) => {
   const norm = normalizeName(raw);
   if (!norm.includes(' ')) return null;
-  const parts = norm.split('unexian');
-  if (parts.length === 1) return blockValue(norm);
+  const parts = bareOnes(norm).split('unexian');
+  if (parts.length === 1) return blockValue(parts[0]);
   if (parts.length !== 2) return null;
-  const high = blockValue(parts[0]);
+  const high = parts[0].trim() === '' ? 1 : blockValue(parts[0]);
   const low = parts[1].trim() === '' ? 0 : blockValue(parts[1]);
   if (!high || low === null) return null;
   return high * UNEXIAN + low;
