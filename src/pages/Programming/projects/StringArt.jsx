@@ -18,8 +18,10 @@ export const StringArt = () => {
     let observer;
     const fit = () => {
       const doc = el.contentDocument;
-      if (doc && doc.documentElement) {
-        el.style.height = `${doc.documentElement.scrollHeight}px`;
+      // The body's own height, not the document's scrollHeight: that is never
+      // less than the frame's, so the frame could grow but not shrink.
+      if (doc && doc.body) {
+        el.style.height = `${Math.ceil(doc.body.getBoundingClientRect().height)}px`;
       }
     };
     const onLoad = () => {

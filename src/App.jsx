@@ -14,6 +14,7 @@ import {
   DevBadge,
   ErrorBoundary,
   Canonical,
+  ScrollToTop,
   Titled,
   VisitBeacon,
 } from './sharedComponents';
@@ -39,6 +40,7 @@ function App() {
       {/* Tells the visit log about each page change inside the app (nginx
           only ever sees the first page). Renders nothing. */}
       <VisitBeacon />
+      <ScrollToTop />
       {/* A page that throws takes only itself down, not the header and footer.
           That includes a page whose file failed to load (Suspense is inside
           the boundary, so a failed load shows the boundary's message). */}
