@@ -150,6 +150,40 @@ describe('directions', () => {
   });
 });
 
+describe('the meanings a later level adds', () => {
+  const ask = (levels, kind, word) =>
+    buildReviewSession(levels, { count: 6000, misses: { [word]: 4 } }).filter(
+      (it) => it.kind === kind && it.word === word,
+    );
+  const withAgain = LEVELS.flatMap((level, i) =>
+    (level.again || []).map((a) => ({ ...a, level: i + 1 })),
+  );
+
+  test('are right answers once that level is reached, and not before', () => {
+    expect(withAgain.length).toBeGreaterThan(0);
+    withAgain.forEach(({ word, gloss, level }) => {
+      const before = glossParts(
+        knownVocab(level - 1).find((v) => v.word === word).gloss,
+      );
+      const added = glossParts(gloss).filter((g) => !before.includes(g));
+      expect(added.length).toBeGreaterThan(0);
+      const [item] = ask(level, 'word', word);
+      const [early] = ask(level - 1, 'word', word);
+      [...before, ...added].forEach((g) =>
+        expect(isCorrect(item, g)).toBe(true),
+      );
+      added.forEach((g) => expect(isCorrect(early, g)).toBe(false));
+    });
+  });
+
+  test('are asked for the other way round too: "five" wants luka', () => {
+    const [item] = ask(LEVELS.length, 'meaning', 'luka').filter(
+      (it) => it.prompt === 'five',
+    );
+    expect(isCorrect(item, 'luka')).toBe(true);
+  });
+});
+
 describe('weighting toward what is going wrong', () => {
   test('a missed word weighs more, with a cap', () => {
     expect(weightFor('telo', {})).toBe(1);
