@@ -435,6 +435,13 @@ describe('nginx.conf', () => {
         'font/otf',
       ]),
     );
+    // Every text type a location names itself, the oaks' readings (512 KB) above
+    // all: text/csv was missing until 27.0102.
+    const named = findAll(conf, 'default_type')
+      .map(({ directive }) => args(directive)[0])
+      .filter((type) => type.startsWith('text/'));
+    expect(named).toContain('text/csv');
+    expect(top('gzip_types')[0]).toEqual(expect.arrayContaining(named));
     // A `types` block inside the server would REPLACE nginx's whole list.
     expect(findAll(conf, 'types').map(({ inside }) => inside)).toEqual([[]]);
     const types = conf.find((directive) => name(directive) === 'types');

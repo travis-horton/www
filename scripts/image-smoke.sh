@@ -510,7 +510,15 @@ else
   cat "$work/nginx-t"
 fi
 
+# A made-up oaks' readings file too (27.0102), mounted as the deploys do.
+mkdir "$work/oaks"
+chmod 755 "$work/oaks"
+awk 'BEGIN { for (i = 0; i < 500; i++) print "2027-01-02T00:41:00-07:00,pot-3,Oak,15402,42.3,ok" }' \
+  >"$work/oaks/readings.csv"
+chmod 644 "$work/oaks/readings.csv"
+
 docker run -d --name "$MAPPED" -p "127.0.0.1:${PORT_MAP}:80" \
+  -v "$work/oaks:/srv/oaks:ro" \
   -v "$work/gcal:/etc/nginx/gcal:ro" "$IMAGE" >/dev/null
 wait_up "$PORT_MAP" "$MAPPED"
 
@@ -561,6 +569,16 @@ fi
 # Nor may the laptop be handed a cached copy of the log.
 header_once "map: the drain's 200" Cache-Control "no-store"
 security_headers "map: the drain's 200"
+
+# The oaks' readings: compressed for a browser that asks, whole for one that
+# doesn't, and never kept.
+req "$PORT_MAP" www.travish.com GET /oaks/readings.csv -H 'Accept-Encoding: gzip'
+check "oaks: GET the readings status" "$STATUS" 200
+check "oaks: GET the readings content type" "$CTYPE" text/csv
+header_once "oaks: the readings asked for with gzip" Content-Encoding "gzip"
+header_once "oaks: the readings asked for with gzip" Cache-Control "no-store"
+req "$PORT_MAP" www.travish.com GET /oaks/readings.csv
+header_absent "oaks: the readings asked for plainly" Content-Encoding
 
 req "$PORT_MAP" www.travish.com GET /
 check "map: the site itself still answers, GET / status" "$STATUS" 200
