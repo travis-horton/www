@@ -4,3 +4,7 @@
 const { TextEncoder, TextDecoder } = require('node:util');
 
 Object.assign(globalThis, { TextEncoder, TextDecoder });
+
+// jsdom has a window.scrollTo that only prints "Not implemented". The app calls
+// it on every page change (sharedComponents/ScrollToTop).
+if (typeof window !== 'undefined') window.scrollTo = () => {};

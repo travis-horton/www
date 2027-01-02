@@ -122,7 +122,11 @@ const BinaryNumber = ({ startVec, value }) => {
 };
 
 export const BinaryNumerals = () => {
-  const [value, setValue] = useState(0);
+  // The text in the box, as typed.
+  const [value, setValue] = useState('0');
+  // Only a whole number, 0 or more, can be drawn ("5." and " 5" are 5).
+  const number = Number(value);
+  const drawable = Number.isInteger(number) && number >= 0;
   return (
     <div>
       <input
@@ -136,7 +140,9 @@ export const BinaryNumerals = () => {
         <text x="2" y={14}>
           {value}
         </text>
-        <BinaryNumber startVec={{ x: 6, y: SCALE * 10 }} value={value} />
+        {drawable && (
+          <BinaryNumber startVec={{ x: 6, y: SCALE * 10 }} value={number} />
+        )}
         {[...Array(16).keys()].map((idx) => (
           <>
             <text x={14} y={40 + 6 * SCALE + SCALE * (6 * idx)}>

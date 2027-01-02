@@ -40,7 +40,8 @@ const Footer = () => (
       is the way to reach me.
     </small>
     <small className="main-footer__content main-footer__content--static">
-      &copy;&apos;26 kiddspazz &middot; {label}
+      &copy;&apos;{String(new Date().getFullYear()).slice(2)} kiddspazz &middot;{' '}
+      {label}
     </small>
   </footer>
 );

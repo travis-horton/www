@@ -24,6 +24,7 @@ import path from 'path';
 
 const KEYS = ['APP_VERSION', 'BUILD_DATE', 'npm_package_version'];
 const REPO = path.resolve(__dirname, '../../..');
+const YEAR = String(new Date().getFullYear()).slice(2);
 
 async function footerVersionLine(env) {
   const saved = Object.fromEntries(KEYS.map((key) => [key, process.env[key]]));
@@ -63,12 +64,12 @@ describe("the footer's version comes from the build, not from package.json", () 
         BUILD_DATE: '26.0101.0000',
         npm_package_version: '1.2.3',
       }),
-    ).toBe("©'26 kiddspazz · v9.9.9+26.0101.0000");
+    ).toBe(`©'${YEAR} kiddspazz · v9.9.9+26.0101.0000`);
   });
 
   test('with no APP_VERSION it shows the version npm hands the build', async () => {
     expect(await footerVersionLine({ npm_package_version: '1.2.3' })).toBe(
-      "©'26 kiddspazz · v1.2.3+local",
+      `©'${YEAR} kiddspazz · v1.2.3+local`,
     );
   });
 
@@ -79,11 +80,13 @@ describe("the footer's version comes from the build, not from package.json", () 
         BUILD_DATE: '',
         npm_package_version: '1.2.3',
       }),
-    ).toBe("©'26 kiddspazz · v1.2.3+local");
+    ).toBe(`©'${YEAR} kiddspazz · v1.2.3+local`);
   });
 
   test('with neither it still shows a real version number', async () => {
-    expect(await footerVersionLine({})).toBe("©'26 kiddspazz · v0.0.0+local");
+    expect(await footerVersionLine({})).toBe(
+      `©'${YEAR} kiddspazz · v0.0.0+local`,
+    );
   });
 });
 
