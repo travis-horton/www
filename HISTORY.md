@@ -602,7 +602,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## February 2026
 
-**The first modernization with Claude** · [commits](https://github.com/travis-horton/www/commits/main?since=2026-02-26&until=2026-02-26) · merged 26.0226.1929 · v3.16.0
+**The first modernization with Claude** · [commits](https://github.com/travis-horton/www/commits/main?since=2026-02-26&until=2026-02-27) · merged 26.0226.1929 · v3.16.0
 - **[Page-address upgrade](https://github.com/travis-horton/www/commit/754456a)** · merged 26.0226.1929
   Behind the scenes: the part of the site that decides which page to show for each address was upgraded to its next major version (React Router 6). Every page kept its address, and the blog's table of contents became its own separate piece.
 - **[Asteroids restart](https://github.com/travis-horton/www/commit/115f6f4)** · merged 26.0226.1923
@@ -885,7 +885,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## June 2021
 
-**Automatic-check experiment removed** · [commits](https://github.com/travis-horton/www/commits/main?since=2021-06-08&until=2021-06-08) · merged 21.0608.2101 · v2.1.6
+**Automatic-check experiment removed** · [commits](https://github.com/travis-horton/www/commits/main?since=2021-06-09&until=2021-06-09) · merged 21.0608.2101 · v2.1.6
 - Behind the scenes: deleted the automatic-check experiment from 21.0328 (the entries below). Its replacement, real automatic updates, arrived with www #14.
 
 ## March 2021
@@ -902,7 +902,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 **www #6: experiment, step 1** · [PR #6](https://github.com/travis-horton/www/pull/6) · merged 21.0328.1802 · v2.1.2
 - Behind the scenes: added one line to the project's GitHub front page, only to see whether the new automatic check would run. (Later removed on 21.0608.)
 
-**An automatic check, first try** · [commits](https://github.com/travis-horton/www/commits/main?since=2021-03-28&until=2021-03-28) · merged 21.0328.1801 · v2.1.1
+**An automatic check, first try** · [commits](https://github.com/travis-horton/www/commits/main?since=2021-03-28&until=2021-03-29) · merged 21.0328.1801 · v2.1.1
 - **[Trigger changed](https://github.com/travis-horton/www/commit/4ecc782)** · merged 21.0328.1801
   Behind the scenes: tried to make the check run on merges into dev or main instead, using an event name GitHub doesn't recognise (fixed in www #7). (Later removed on 21.0608.)
 - **[GitHub's sample check](https://github.com/travis-horton/www/commit/77ffbdb)** · merged 21.0328.1758
@@ -945,7 +945,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## December 2020
 
-**Your journal comes back to the site** · [commits](https://github.com/travis-horton/www/commits/main?since=2020-12-16&until=2020-12-16) · merged 20.1216.1939 · v1.0.0
+**Your journal comes back to the site** · [commits](https://github.com/travis-horton/www/commits/main?since=2020-12-17&until=2020-12-17) · merged 20.1216.1939 · v1.0.0
 - New: your daily journal was added back to the site's files, as a shortcut pointing at the folder where the journal lived rather than a copy of it. <!-- unsure: a shortcut only works if that folder exists on the machine serving the site, so it isn't certain the journal actually appeared on the live site --> (Later removed on 21.0328, when the site was rebuilt.)
 
 ## April 2020
@@ -979,10 +979,10 @@ This is the whole history of my website, www.travish.com, newest first, written 
 - **[Flip-Flop pt 2 tab title](https://github.com/travis-horton/www/commit/4f2b6d3)** · merged 19.1106.0833
   Fixed: the draft of "The D Flip-Flop, pt 2" showed "pt 1" in the browser tab. It now says "pt 2".
 
-**The compiler draft grows** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-11-04&until=2019-11-04) · merged 19.1104.1908 · v0.4.9
+**The compiler draft grows** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-11-05&until=2019-11-05) · merged 19.1104.1908 · v0.4.9
 - Behind the scenes: the draft "What is a compiler and why do I need it?" got tighter definitions of a compiler and a linker, plus a new section walking through Rust's compiler step by step, from the code you write to a runnable program. It stayed a draft and was never listed on the blog.
 
-**A visitor counter** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-11-04&until=2019-11-04) · merged 19.1104.1827 · v0.4.8
+**A visitor counter** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-11-05&until=2019-11-05) · merged 19.1104.1827 · v0.4.8
 - **[Visitor counter](https://github.com/travis-horton/www/commit/1214e9a)** · merged 19.1104.1827
   New: a page that says "Number of visitors:" and a count, adding one each time it's opened and keeping the total in a small database on the server. It had its own address and wasn't linked from the menu; your notes file got a line about the database behind it. (Later removed on 21.0328, when the site was rebuilt.)
 - **[Ray Tracer at its old address](https://github.com/travis-horton/www/commit/1214e9a)** · merged 19.1104.1827
@@ -1057,7 +1057,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 - **[Even spacing](https://github.com/travis-horton/www/commit/b875116)** · merged 19.0703.1738
   New: paragraphs and headings get even spacing from the stylesheet instead of hand-placed blank lines, starting with the About page. (Later replaced on 21.0328, when the site was rebuilt.)
 
-**About page rewrite and the first blog posts** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-07-01&until=2019-07-01) · merged 19.0701.1859 · v0.3.0
+**About page rewrite and the first blog posts** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-07-02&until=2019-07-02) · merged 19.0701.1859 · v0.3.0
 - **[Job title](https://github.com/travis-horton/www/commit/33d896c)** · merged 19.0701.1859
   New: the About page's heading changed from "Travis Horton, Web Developer" to "Travis Horton, Software Developer".
 - **[About page](https://github.com/travis-horton/www/commit/3968940)** · merged 19.0701.1806
@@ -1075,14 +1075,14 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 ## June 2019
 
-**Perlin noise, and the About page catches up** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-24&until=2019-06-24) · merged 19.0624.1812 · v0.2.2
+**Perlin noise, and the About page catches up** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-25&until=2019-06-25) · merged 19.0624.1812 · v0.2.2
 - **[Perlin Noise Animation](https://github.com/travis-horton/www/commit/57af338)** · merged 19.0624.1812
   New: the Portfolio got a Perlin Noise Animation: a white dot circles over a cloudy grey field of Perlin noise, and a thin bar below shows how light or dark the spot under the dot is.
   Try it: open https://www.travish.com/programming/perlin-noise
 - **[About page](https://github.com/travis-horton/www/commit/57af338)** · merged 19.0624.1812
   New: the Recurse Center line now says you attended the Spring 1, 2019 batch (19.0218 to 19.0509) and learned a ton. The "here's my work" link now goes to the Portfolio page, and the mention of an archive of your old piano website was dropped. (Later replaced on 21.0328, when the site was rebuilt.)
 
-**Broken links fixed, new colors, old pieces cleared out** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-23&until=2019-06-23) · merged 19.0623.1916 · v0.2.1
+**Broken links fixed, new colors, old pieces cleared out** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-24&until=2019-06-24) · merged 19.0623.1916 · v0.2.1
 - **[Broken links fixed](https://github.com/travis-horton/www/commit/119db82)** · merged 19.0623.1916
   Fixed: links to styles, the menu, and several project pages pointed at places that had moved, so parts of the site came up broken or unstyled. They all point at the right places now, and every page shares one stylesheet.
 - **[Old pieces removed](https://github.com/travis-horton/www/commit/119db82)** · merged 19.0623.1916
@@ -1099,7 +1099,7 @@ This is the whole history of my website, www.travish.com, newest first, written 
 - **[Unfinished projects removed](https://github.com/travis-horton/www/commit/1e3ac16)** · merged 19.0623.1828
   Behind the scenes: removed the unfinished Battleship draft and the "a square of circles" animation, and renamed three project folders (Colorful Life, Ray Tracer, Perlin noise) to one consistent style.
 
-**The site gets its shape: About, Portfolio, Blog, Contact** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-22&until=2019-06-22) · merged 19.0622.1910 · v0.2.0
+**The site gets its shape: About, Portfolio, Blog, Contact** · [commits](https://github.com/travis-horton/www/commits/main?since=2019-06-22&until=2019-06-23) · merged 19.0622.1910 · v0.2.0
 - **[Project pages join the site](https://github.com/travis-horton/www/commit/20e61c2)** · merged 19.0622.1910
   New: the Orbits, Polygon Race and Ray Tracer pages now show the site's menu and footer like every other page. The menu order became About, Portfolio, Blog, Contact, and the little social icons came off the Contact list.
 - **[Asteroids restart button](https://github.com/travis-horton/www/commit/1c53ec1)** · merged 19.0622.1859
