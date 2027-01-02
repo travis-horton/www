@@ -6,6 +6,7 @@
  */
 
 import {
+  bareOnes,
   buildSession,
   fromDigits,
   getLevel,
@@ -72,6 +73,56 @@ describe('numerals', () => {
     expect(fromDigits('523521')).toBe(42313);
     expect(fromDigits('16')).toBeNull(); // 6 is not a base-six digit
     expect(fromDigits('nif')).toBeNull();
+  });
+
+  test('spacing and the base mark are typing, not knowledge', () => {
+    [
+      '12345',
+      '1 2345',
+      '1 2345₆',
+      '12345₆',
+      '12345s6',
+      ' 1\u202f2345₆ ',
+    ].forEach((typed) => expect(fromDigits(typed)).toBe(1865));
+    ['', '₆', 's6', '1 2346₆', '12₆345'].forEach((typed) =>
+      expect(fromDigits(typed)).toBeNull(),
+    );
+  });
+});
+
+describe('"one nif" and "nif" are both right, and so for unexian', () => {
+  const nameItem = (digits) => ({
+    kind: 'name-it',
+    answerMode: 'name',
+    value: s6(digits),
+    name: seximalName(s6(digits)),
+  });
+
+  test.each([
+    ['100', 'one nif'],
+    ['100', 'nif'],
+    ['105', 'one nif five'],
+    ['10000', 'unexian'],
+    ['10000', 'one unexian'],
+    ['10105', 'unexian, one nif five'],
+    ['1000000', 'one nif unexian'],
+  ])('%s may be called "%s"', (digits, said) => {
+    expect(isCorrect(nameItem(digits), said)).toBe(true);
+  });
+
+  test.each([
+    ['4100', 'foursy nif'], // foursy-one nif
+    ['100', 'two nif'],
+    ['100', 'one'],
+    ['10001', 'unexian'],
+  ])('%s is still not "%s"', (digits, said) => {
+    expect(isCorrect(nameItem(digits), said)).toBe(false);
+  });
+
+  test('no two numbers share a name once the optional one is dropped', () => {
+    const seen = new Set();
+    for (let n = 0; n < 50000; n += 1) seen.add(bareOnes(seximalName(n)));
+    expect(seen.size).toBe(50000);
   });
 });
 

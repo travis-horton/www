@@ -219,6 +219,15 @@ describe('spoken names -> value (the inverse of seximalName)', () => {
     });
   });
 
+  test.each([
+    ['one nif five', 41],
+    ['unexian, nif five', 1337],
+    ['unexian, one nif five', 1337],
+    ['one unexian, one nif five', 1337],
+  ])('"%s" is found with or without its optional one', (query, value) => {
+    expect(searchSeximal(query).some((r) => r.value === value)).toBe(true);
+  });
+
   test('a phrase that is not a seximal name finds nothing ("twenty three")', () => {
     expect(numbers(searchSeximal('twenty three'))).toEqual([]);
   });

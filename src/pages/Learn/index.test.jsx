@@ -304,6 +304,13 @@ describe('the seximal lessons agree with the engine', () => {
     expect(container.textContent).not.toMatch(/is a unexian/);
   });
 
+  test('Lesson Two says that "one nif" and "nif" are both right', () => {
+    const { container } = renderAt('/learn/seximal/2');
+    expect(container.textContent).toMatch(
+      /one nif and nif, and further up one unexian and unexian, are all good answers/,
+    );
+  });
+
   test('Lesson Two works the unexian example the engine names', () => {
     // The spec's own worked example, pinned in seximal.test.js — the lesson
     // must say exactly what the drill will say.

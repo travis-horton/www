@@ -74,9 +74,9 @@ and the names do not move when the notation does.
 of seconds, `hh:mm:ss₆` *is* the six-digit number `hhmmss₆`, and the spec's
 pair-reading names it for free: `23:41:05` is
 "dozen-three unexian, foursy-one nif five". The page shows this line too.
-(One inherited quirk: a leading pair of exactly one is spoken bare — `00:01:05`
-is "nif five", not "one nif five" — the same open question `blockName` in
-`Learn/seximal.js` documents. If that ruling changes, it changes there.)
+(A leading pair of exactly one is spoken bare: `00:01:05` is "nif five". "One nif
+five" is right too, ruled 26.0919; `Learn/seximal.js` holds the rule and picks the
+form that is shown.)
 
 ### How it is mounted
 

@@ -35,11 +35,9 @@ export const pairName = (n) => {
 /**
  * Name a four-digit base-six block, i.e. decimal 0..1295, as "<pair> nif <pair>".
  *
- * NOTE, open question: a leading pair of exactly one is spoken bare — 100s6 is
- * "nif", not "one nif" — following the spec line "100s6 = nif" and Misali's
- * seximal, which Travis declared definitive. The spec's own unexian example
- * runs the other way ("one unexian"), so the two units are inconsistent here.
- * If the bare form is wrong, this is the only line to change.
+ * "nif" and "one nif" are both right, and so are "unexian" and "one unexian"
+ * (ruled 26.0919). This module says "nif" and "one unexian", as the spec's own
+ * examples do; answers and the search take either (see bareOnes).
  */
 export const blockName = (n) => {
   const highPair = Math.floor(n / NIF);
@@ -73,7 +71,11 @@ export const toDigits = (n) => {
 
 /** Base-six numeral string -> decimal, or null if it isn't one. */
 export const fromDigits = (s) => {
-  const trimmed = String(s).trim();
+  // "1 2345₆" and "12345s6" are the same numeral: spacing and the base mark
+  // are typing, not knowledge.
+  const trimmed = String(s)
+    .replace(/\s+/g, '')
+    .replace(/(?:₆|s6)$/i, '');
   if (!/^[0-5]+$/.test(trimmed)) return null;
   return trimmed.split('').reduce((acc, d) => acc * 6 + Number(d), 0);
 };
@@ -84,6 +86,14 @@ export const fromDigits = (s) => {
  */
 export const normalizeName = (s) =>
   String(s).toLowerCase().replace(/[-,]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * A name without its optional ones: "one nif" -> "nif", "one unexian" ->
+ * "unexian". Only a "one" that is the whole count is optional: at the start of
+ * the name or just after "unexian", so "foursy-one nif" keeps its one.
+ */
+export const bareOnes = (s) =>
+  normalizeName(s).replace(/(^|unexian )one (?=(?:nif|unexian)\b)/g, '$1');
 
 const randInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -110,10 +120,7 @@ export const isCorrect = (item, response) => {
   if (raw === '') return false;
   // A write-it card PROMPTS with the name, so there the name is the question
   // typed back, not an answer.
-  if (
-    item.kind !== 'write-it' &&
-    normalizeName(raw) === normalizeName(item.name)
-  )
+  if (item.kind !== 'write-it' && bareOnes(raw) === bareOnes(item.name))
     return true;
   if (item.answerMode === 'name') return false;
   return fromDigits(raw) === item.value;

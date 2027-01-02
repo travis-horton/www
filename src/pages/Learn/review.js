@@ -75,18 +75,26 @@ export const defaultLevelsKnown = () => {
   return Math.max(1, Math.min(reached, LEVELS.length));
 };
 
-/** Every word from levels 1..n, first appearance winning if one ever repeats. */
+/**
+ * Every word from levels 1..n, once, with every meaning those levels taught:
+ * its own card's, then those of its `again` cards (luka = hand, later five).
+ */
 export const knownVocab = (levelsKnown) => {
   const n = clampLevels(levelsKnown);
   const seen = new Set();
   const out = [];
-  LEVELS.slice(0, n).forEach((level) => {
+  const levels = LEVELS.slice(0, n);
+  const again = levels.flatMap((level) => level.again || []);
+  levels.forEach((level) => {
     (level.vocab || []).forEach((v) => {
       if (seen.has(v.word)) return;
       seen.add(v.word);
+      const later = again
+        .filter((a) => a.word === v.word)
+        .flatMap((a) => glossParts(a.gloss));
       out.push({
         word: v.word,
-        gloss: v.gloss,
+        gloss: [...new Set([...glossParts(v.gloss), ...later])].join(' · '),
         glyph: v.glyph || GLYPHS[v.word],
       });
     });
