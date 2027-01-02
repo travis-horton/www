@@ -339,9 +339,9 @@ export const Oaks = () => {
         )
       </p>
       <p className="oaks__sub">
-        Coast live oak seedlings I grew from acorns, and the soil moisture in
-        each pot, read every 10 minutes by a Raspberry Pi beside them. Built
-        with Claude.
+        Coast live oak seedlings I grew from acorns, watched over by a Raspberry
+        Pi that reads the soil moisture in each pot and takes their picture.
+        Built with Claude.
       </p>
 
       {/* No tabs until there is a time-lapse: the page is just the readings. */}
