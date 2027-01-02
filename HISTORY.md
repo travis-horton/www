@@ -10,6 +10,13 @@ This is the whole history of my website, www.travish.com, newest first, written 
 
 *First draft, 26.0918. Generated from the git history and checked against the live site.*
 
+## January 2027
+
+**www #233: the oaks page mentions its camera** · [PR #233](https://github.com/travis-horton/www/pull/233) · merged 27.0101.2058 · v3.38.1
+- **[the oaks page mentions its camera](https://github.com/travis-horton/www/pull/232)** · merged 27.0101.2058
+  Changed: the top line of the oaks page now says that a Raspberry Pi watches over the seedlings, reads the soil moisture in each pot, and takes their picture.
+  Try it: open https://www.travish.com/programming/oaks and read the top line
+
 ## December 2026
 
 **www #230: see one oak at a time · the oaks get a "live stream" · the oaks go by their names** · [PR #230](https://github.com/travis-horton/www/pull/230) · merged 26.1231.2109 · v3.38.0
